@@ -1,0 +1,437 @@
+<div class="page-header" style="margin-bottom: 24px;">
+  <div>
+    <h1 class="page-title">Contact Information Management</h1>
+    <p style="color: #526177; font-size: 15px; margin-top: 4px; margin-bottom: 0;">
+      Manage your company's phone numbers, WhatsApp contacts, email addresses, office information, and social media profiles. Published information will automatically appear on the public website footer.
+    </p>
+  </div>
+  <div class="page-actions">
+    <a href="/contact" target="_blank" class="btn-custom btn-outline" style="border-color: #013980; color: #013980; font-weight: 600;">
+      <i data-lucide="external-link" class="lucide-icon-sm"></i>
+      <span>Preview Contact Page</span>
+    </a>
+  </div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 32px;">
+
+  <!-- SECTION 1: PHONE NUMBERS -->
+  <div class="table-card">
+    <div class="table-header-toolbar" style="padding: 16px 24px; background: #F8FAFC;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="phone" class="lucide-icon-md" style="color: #012A68;"></i>
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">1. Phone Numbers</h2>
+          <span style="font-size: 13px; color: #526177;">Hotline and office phone numbers displayed on the header and footer.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone Number Form -->
+    <form action="/admin/contact-information/phones" method="POST" style="padding: 20px 24px; border-bottom: 1px solid #DFE6F0; background: #FFFFFF;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: flex-end;">
+        <div>
+          <label class="form-label-custom">Label (e.g., Hotline / Support)</label>
+          <input type="text" name="label" class="form-input-custom" placeholder="Hotline 1" required>
+        </div>
+        <div>
+          <label class="form-label-custom">Phone Number *</label>
+          <input type="text" name="phone_number" class="form-input-custom" placeholder="+880 1516-763320" required>
+        </div>
+        <div>
+          <label class="form-label-custom">Display Name (Optional)</label>
+          <input type="text" name="display_name" class="form-input-custom" placeholder="Official Hotline">
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 44px;">
+          <input type="checkbox" id="phone_is_primary" name="is_primary" value="true">
+          <label for="phone_is_primary" style="font-size: 14px; color: #012A68; font-weight: 600; cursor: pointer;">Primary Phone</label>
+        </div>
+        <div>
+          <button type="submit" class="btn-custom btn-primary" style="background: #012A68; border-color: #012A68; width: 100%;">
+            <i data-lucide="plus" class="lucide-icon-sm"></i> Add Phone
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Phone Numbers List -->
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Phone Number</th>
+            <th>Display Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (phones && phones.length > 0) { %>
+            <% phones.forEach(p => { %>
+              <tr>
+                <td style="font-weight: 700; color: #012A68;"><%= p.label %></td>
+                <td style="font-family: 'Inter'; font-weight: 700;"><a href="tel:<%= p.phone_number %>" style="color: #013980;"><%= p.phone_number %></a></td>
+                <td style="color: #526177;"><%= p.display_name || '-' %></td>
+                <td>
+                  <% if (p.is_primary) { %>
+                    <span class="badge-custom badge-warning" style="background: #FFF0E3; color: #883600;">Primary Phone</span>
+                  <% } else { %>
+                    <span class="badge-custom badge-info">Secondary</span>
+                  <% } %>
+                </td>
+                <td><span class="badge-custom badge-success">Active</span></td>
+                <td style="text-align: right;">
+                  <form action="/admin/contact-information/phones/<%= p.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px; color: #C5221F;" data-confirm-delete data-confirm-title="Delete Phone Number" data-confirm-body="Are you sure you want to remove <%= p.phone_number %>?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="6" style="text-align: center; color: #526177; padding: 20px;">No phone numbers added yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 2: WHATSAPP NUMBERS -->
+  <div class="table-card">
+    <div class="table-header-toolbar" style="padding: 16px 24px; background: #F8FAFC;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="message-square" class="lucide-icon-md" style="color: #137333;"></i>
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">2. WhatsApp Contacts</h2>
+          <span style="font-size: 13px; color: #526177;">Click-to-chat WhatsApp contacts with normalized https://wa.me/ URL generation.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Form -->
+    <form action="/admin/contact-information/whatsapp" method="POST" style="padding: 20px 24px; border-bottom: 1px solid #DFE6F0; background: #FFFFFF;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: flex-end;">
+        <div>
+          <label class="form-label-custom">Label (e.g. Helpdesk)</label>
+          <input type="text" name="label" class="form-input-custom" placeholder="WhatsApp Helpdesk" required>
+        </div>
+        <div>
+          <label class="form-label-custom">Phone Number (International Format) *</label>
+          <input type="text" name="phone_number" class="form-input-custom" placeholder="+880 1516-763320" required>
+        </div>
+        <div>
+          <label class="form-label-custom">Predefined Greeting Message (Optional)</label>
+          <input type="text" name="predefined_message" class="form-input-custom" placeholder="Hello Engineer Overseas, I need information.">
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 44px;">
+          <input type="checkbox" id="wa_is_default" name="is_default" value="true">
+          <label for="wa_is_default" style="font-size: 14px; color: #012A68; font-weight: 600; cursor: pointer;">Default WhatsApp</label>
+        </div>
+        <div>
+          <button type="submit" class="btn-custom btn-primary" style="background: #137333; border-color: #137333; width: 100%;">
+            <i data-lucide="plus" class="lucide-icon-sm"></i> Add WhatsApp
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- WhatsApp List -->
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Number</th>
+            <th>Generated wa.me Link</th>
+            <th>Type</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (whatsapp && whatsapp.length > 0) { %>
+            <% whatsapp.forEach(w => { %>
+              <tr>
+                <td style="font-weight: 700; color: #012A68;"><%= w.label %></td>
+                <td style="font-family: 'Inter'; font-weight: 700;"><%= w.phone_number %></td>
+                <td>
+                  <a href="<%= w.wa_link %>" target="_blank" style="color: #137333; font-family: 'Inter'; font-size: 13px; text-decoration: underline;" title="<%= w.wa_link %>">
+                    <%= w.wa_link.length > 40 ? w.wa_link.slice(0, 40) + '...' : w.wa_link %> ↗
+                  </a>
+                </td>
+                <td>
+                  <% if (w.is_default) { %>
+                    <span class="badge-custom badge-success">Default WhatsApp</span>
+                  <% } else { %>
+                    <span class="badge-custom badge-info">Active</span>
+                  <% } %>
+                </td>
+                <td style="text-align: right;">
+                  <form action="/admin/contact-information/whatsapp/<%= w.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px; color: #C5221F;" data-confirm-delete data-confirm-title="Delete WhatsApp Contact" data-confirm-body="Are you sure you want to remove WhatsApp <%= w.phone_number %>?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="5" style="text-align: center; color: #526177; padding: 20px;">No WhatsApp contacts added yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: EMAIL ADDRESSES -->
+  <div class="table-card">
+    <div class="table-header-toolbar" style="padding: 16px 24px; background: #F8FAFC;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="mail" class="lucide-icon-md" style="color: #012A68;"></i>
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">3. Email Addresses</h2>
+          <span style="font-size: 13px; color: #526177;">Official company emails with mailto: links in the footer.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Email Form -->
+    <form action="/admin/contact-information/emails" method="POST" style="padding: 20px 24px; border-bottom: 1px solid #DFE6F0; background: #FFFFFF;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 14px; align-items: flex-end;">
+        <div>
+          <label class="form-label-custom">Label (e.g. General / Recruitment)</label>
+          <input type="text" name="label" class="form-input-custom" placeholder="Official Email" required>
+        </div>
+        <div>
+          <label class="form-label-custom">Email Address *</label>
+          <input type="email" name="email_address" class="form-input-custom" placeholder="info@engineeroverseas.com" required>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 44px;">
+          <input type="checkbox" id="email_is_primary" name="is_primary" value="true">
+          <label for="email_is_primary" style="font-size: 14px; color: #012A68; font-weight: 600; cursor: pointer;">Primary Email</label>
+        </div>
+        <div>
+          <button type="submit" class="btn-custom btn-primary" style="background: #012A68; border-color: #012A68; width: 100%;">
+            <i data-lucide="plus" class="lucide-icon-sm"></i> Add Email
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Email List -->
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Label</th>
+            <th>Email Address</th>
+            <th>Type</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (emails && emails.length > 0) { %>
+            <% emails.forEach(e => { %>
+              <tr>
+                <td style="font-weight: 700; color: #012A68;"><%= e.label %></td>
+                <td style="font-family: 'Inter'; font-weight: 700;"><a href="mailto:<%= e.email_address %>" style="color: #013980;"><%= e.email_address %></a></td>
+                <td>
+                  <% if (e.is_primary) { %>
+                    <span class="badge-custom badge-warning" style="background: #FFF0E3; color: #883600;">Primary Email</span>
+                  <% } else { %>
+                    <span class="badge-custom badge-info">Active</span>
+                  <% } %>
+                </td>
+                <td style="text-align: right;">
+                  <form action="/admin/contact-information/emails/<%= e.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px; color: #C5221F;" data-confirm-delete data-confirm-title="Delete Email Address" data-confirm-body="Are you sure you want to remove <%= e.email_address %>?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="4" style="text-align: center; color: #526177; padding: 20px;">No email addresses added yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4: OFFICE LOCATIONS -->
+  <div class="table-card">
+    <div class="table-header-toolbar" style="padding: 16px 24px; background: #F8FAFC;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="map-pin" class="lucide-icon-md" style="color: #012A68;"></i>
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">4. Office Addresses & Locations</h2>
+          <span style="font-size: 13px; color: #526177;">Head office and regional addresses with optional Google Maps link.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Office Form -->
+    <form action="/admin/contact-information/offices" method="POST" style="padding: 20px 24px; border-bottom: 1px solid #DFE6F0; background: #FFFFFF;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: flex-end;">
+        <div>
+          <label class="form-label-custom">Office Name</label>
+          <input type="text" name="office_name" class="form-input-custom" placeholder="Head Office" required>
+        </div>
+        <div style="grid-column: span 2;">
+          <label class="form-label-custom">Street Address *</label>
+          <input type="text" name="address" class="form-input-custom" placeholder="Level 4, Main Road" required>
+        </div>
+        <div>
+          <label class="form-label-custom">City & Country</label>
+          <input type="text" name="city" class="form-input-custom" placeholder="Dhaka, Bangladesh">
+        </div>
+        <div style="grid-column: span 2;">
+          <label class="form-label-custom">Google Maps Link (Optional)</label>
+          <input type="url" name="google_maps_url" class="form-input-custom" placeholder="https://maps.google.com/?q=Dhaka">
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; min-height: 44px;">
+          <input type="checkbox" id="office_is_primary" name="is_primary" value="true">
+          <label for="office_is_primary" style="font-size: 14px; color: #012A68; font-weight: 600; cursor: pointer;">Primary Location</label>
+        </div>
+        <div>
+          <button type="submit" class="btn-custom btn-primary" style="background: #012A68; border-color: #012A68; width: 100%;">
+            <i data-lucide="plus" class="lucide-icon-sm"></i> Add Office
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Office List -->
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Office Name</th>
+            <th>Address</th>
+            <th>City & Country</th>
+            <th>Type</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (offices && offices.length > 0) { %>
+            <% offices.forEach(o => { %>
+              <tr>
+                <td style="font-weight: 700; color: #012A68;"><%= o.office_name %></td>
+                <td style="font-family: 'Hind Siliguri';"><%= o.address %></td>
+                <td><%= o.city %>, <%= o.country %></td>
+                <td>
+                  <% if (o.is_primary) { %>
+                    <span class="badge-custom badge-warning" style="background: #FFF0E3; color: #883600;">Primary Head Office</span>
+                  <% } else { %>
+                    <span class="badge-custom badge-info">Branch</span>
+                  <% } %>
+                </td>
+                <td style="text-align: right;">
+                  <form action="/admin/contact-information/offices/<%= o.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px; color: #C5221F;" data-confirm-delete data-confirm-title="Delete Office Location" data-confirm-body="Are you sure you want to remove <%= o.office_name %>?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="5" style="text-align: center; color: #526177; padding: 20px;">No office locations added yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 5: SOCIAL MEDIA LINKS -->
+  <div class="table-card">
+    <div class="table-header-toolbar" style="padding: 16px 24px; background: #F8FAFC;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <i data-lucide="share-2" class="lucide-icon-md" style="color: #FD5F00;"></i>
+        <div>
+          <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">5. Social Media & Online Profiles</h2>
+          <span style="font-size: 13px; color: #526177;">Facebook, LinkedIn, YouTube, Instagram, TikTok links displayed on the public footer.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Form -->
+    <form action="/admin/contact-information/socials" method="POST" style="padding: 20px 24px; border-bottom: 1px solid #DFE6F0; background: #FFFFFF;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; align-items: flex-end;">
+        <div>
+          <label class="form-label-custom">Platform *</label>
+          <select name="platform" class="form-select-custom" required>
+            <option value="Facebook">Facebook Page</option>
+            <option value="LinkedIn">LinkedIn</option>
+            <option value="YouTube">YouTube Channel</option>
+            <option value="Instagram">Instagram</option>
+            <option value="TikTok">TikTok</option>
+            <option value="Twitter">X / Twitter</option>
+            <option value="Telegram">Telegram</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label-custom">Display Title / Handle</label>
+          <input type="text" name="display_name" class="form-input-custom" placeholder="Engineer Overseas Page">
+        </div>
+        <div style="grid-column: span 2;">
+          <label class="form-label-custom">Profile / Page Full URL *</label>
+          <input type="url" name="profile_url" class="form-input-custom" placeholder="https://facebook.com/engineeroverseas" required>
+        </div>
+        <div>
+          <button type="submit" class="btn-custom btn-primary" style="background: #FD5F00; border-color: #FD5F00; width: 100%;">
+            <i data-lucide="plus" class="lucide-icon-sm"></i> Add Link
+          </button>
+        </div>
+      </div>
+    </form>
+
+    <!-- Social List -->
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Platform</th>
+            <th>Display Name</th>
+            <th>Profile URL</th>
+            <th style="text-align: right;">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (socials && socials.length > 0) { %>
+            <% socials.forEach(s => { %>
+              <tr>
+                <td style="font-weight: 700; color: #012A68;">
+                  <span style="display: inline-flex; align-items: center; gap: 6px;">
+                    <i data-lucide="<%= s.icon_name || 'link' %>" class="lucide-icon-sm" style="color: #FD5F00;"></i>
+                    <%= s.platform %>
+                  </span>
+                </td>
+                <td style="font-family: 'Hind Siliguri';"><%= s.display_name || s.platform %></td>
+                <td>
+                  <a href="<%= s.profile_url %>" target="_blank" rel="noopener noreferrer" style="color: #013980; font-family: 'Inter'; font-size: 13px;">
+                    <%= s.profile_url %> ↗
+                  </a>
+                </td>
+                <td style="text-align: right;">
+                  <form action="/admin/contact-information/socials/<%= s.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px; color: #C5221F;" data-confirm-delete data-confirm-title="Delete Social Media Link" data-confirm-body="Are you sure you want to remove <%= s.platform %> link?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr><td colspan="4" style="text-align: center; color: #526177; padding: 20px;">No social media links added yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

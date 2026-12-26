@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 594 260" width="594" height="260">
+  <rect width="594" height="260" fill="#012A68" />
+  <circle cx="297" cy="110" r="48" fill="#013980" />
+  <path d="M280 110 L292 122 L314 98" fill="none" stroke="#FD5F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="297" y="190" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="middle">Engineer Overseas Service</text>
+</svg>

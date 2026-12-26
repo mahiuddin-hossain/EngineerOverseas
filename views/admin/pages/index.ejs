@@ -1,0 +1,48 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Pages & CMS Content</h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Overview of all public website pages and content management.
+    </p>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-header-toolbar">
+    <div style="font-weight: var(--font-weight-bold); font-size: var(--font-size-base); display: flex; align-items: center; gap: var(--space-xs);">
+      <i data-lucide="file-text" class="lucide-icon-sm" style="color: var(--color-primary);"></i>
+      <span>Public Website Pages (<%= pages ? pages.length : 0 %>)</span>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Page Name</th>
+          <th>URL Path</th>
+          <th>Status</th>
+          <th>Last Updated</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (pages && pages.length > 0) { %>
+          <% pages.forEach(p => { %>
+            <tr>
+              <td style="font-weight: bold; color: var(--color-brand-dark); font-family: 'Hind Siliguri'; font-size: 16px;"><%= p.name %></td>
+              <td><code style="background: #F2F6FC; padding: 2px 6px; border-radius: 4px; font-family: 'Inter'; color: #013980;"><%= p.slug %></code></td>
+              <td><span class="badge-custom badge-success"><%= p.status %></span></td>
+              <td style="color: var(--color-text-muted); font-size: 13px;"><%= p.lastUpdated %></td>
+              <td style="text-align: right;">
+                <a href="<%= p.slug %>" target="_blank" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: 12px;">
+                  <i data-lucide="external-link" class="lucide-icon-sm"></i> Preview
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

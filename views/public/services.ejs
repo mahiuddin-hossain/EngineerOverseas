@@ -1,0 +1,77 @@
+<!-- Page Introduction Hero -->
+<section class="figma-page-intro">
+  <div class="figma-page-heading">
+    <a href="/" class="figma-breadcrumb">হোম / আমাদের সেবা</a>
+    <div class="figma-brand-accent-line"></div>
+    <div class="figma-section-label-en">OUR SERVICES</div>
+    <h1 class="figma-page-title">আমাদের সেবা</h1>
+    <p class="figma-page-subtitle">কর্মপ্রার্থী ও নিয়োগদাতাদের জন্য প্রস্তুতি ও জনবল সহায়তা।</p>
+  </div>
+</section>
+
+<!-- Dynamic Service Directory Grid Section -->
+<section class="figma-service-directory">
+  <div class="figma-services-grid">
+    <% if (services && services.length > 0) { %>
+      <% services.forEach(service => { %>
+        <article class="figma-service-card">
+          <img src="<%= service.featured_image && service.featured_image.length > 5 ? service.featured_image : '/assets/images/services/default-service.svg' %>" alt="<%= service.title %>" class="figma-service-photo" onerror="this.src='/assets/images/services/default-service.svg';">
+          <div class="figma-service-details">
+            <h2 class="figma-service-card-title"><%= service.title %></h2>
+            <% if (service.short_description) { %>
+              <p style="font-family: 'Hind Siliguri', sans-serif; font-size: 15px; color: #526177; margin: 0 0 10px 0;"><%= service.short_description %></p>
+            <% } %>
+            <ul class="figma-included-services">
+              <% if (Array.isArray(service.features) && service.features.length > 0) { %>
+                <% service.features.forEach(feature => { %>
+                  <li class="figma-service-item">
+                    <div class="figma-list-marker"></div>
+                    <span class="figma-service-text"><%= feature %></span>
+                  </li>
+                <% }) %>
+              <% } else { %>
+                <li class="figma-service-item">
+                  <div class="figma-list-marker"></div>
+                  <span class="figma-service-text"><%= service.title %></span>
+                </li>
+              <% } %>
+            </ul>
+          </div>
+        </article>
+      <% }) %>
+    <% } else { %>
+      <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #526177;">
+        <h3>কোনো সেবা পাওয়া যায়নি।</h3>
+        <p>এডমিন প্যানেল থেকে নতুন সেবা যুক্ত করার সাথে সাথে তা এখানে প্রদর্শিত হবে।</p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- GET READY Section: আলোচনার আগে যা গুছিয়ে রাখবেন -->
+<section class="figma-get-ready-section">
+  <div class="figma-get-ready-heading">
+    <div class="figma-section-label-en">GET READY</div>
+    <h2 class="figma-get-ready-title">আলোচনার আগে যা গুছিয়ে রাখবেন</h2>
+  </div>
+
+  <div class="figma-prep-cards-grid">
+    <div class="figma-prep-card">
+      <span class="figma-prep-label">01 / CAREER</span>
+      <h3 class="figma-prep-card-title">কাজের অভিজ্ঞতা</h3>
+      <p class="figma-prep-desc">যে কাজগুলো করেছেন, কতদিন করেছেন এবং কোন ধরনের কাজ খুঁজছেন, তা সংক্ষেপে লিখুন।</p>
+    </div>
+
+    <div class="figma-prep-card">
+      <span class="figma-prep-label">02 / DOCUMENTS</span>
+      <h3 class="figma-prep-card-title">কাগজপত্রের তালিকা</h3>
+      <p class="figma-prep-desc">পাসপোর্টের মেয়াদ দেখে নিন। জীবনবৃত্তান্ত, অভিজ্ঞতার প্রমাণ ও প্রশিক্ষণ সনদ গুছিয়ে রাখুন।</p>
+    </div>
+
+    <div class="figma-prep-card">
+      <span class="figma-prep-label">03 / RECRUITMENT</span>
+      <h3 class="figma-prep-card-title">জনবল চাহিদা</h3>
+      <p class="figma-prep-desc">পদের নাম, কর্মীর সংখ্যা, দায়িত্ব ও প্রয়োজনীয় যোগ্যতা লিখুন। বেতন, কর্মঘণ্টা ও আবাসের শর্তও উল্লেখ করুন।</p>
+    </div>
+  </div>
+</section>

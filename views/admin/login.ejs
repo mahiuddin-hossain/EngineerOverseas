@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Engineer Overseas</title>
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body class="admin-login-body">
+  <main class="login-card">
+    <div class="login-header">
+      <div class="login-logo" style="justify-content: center;">
+        <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" style="max-height: 54px; width: auto; object-fit: contain;">
+      </div>
+      <h1 class="login-title" style="margin-top: var(--space-xs);">Admin Portal Login</h1>
+      <p class="login-subtext">Enter your credentials to access the management backoffice.</p>
+    </div>
+
+    <% if (typeof error !== 'undefined' && error) { %>
+      <div style="background-color: var(--color-danger-bg); color: var(--color-danger); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-md); font-size: var(--font-size-sm); margin-bottom: var(--space-md); border: 1px solid rgba(239, 68, 68, 0.2); display: flex; align-items: center; gap: var(--space-2xs);">
+        <i data-lucide="alert-circle" class="lucide-icon-sm"></i>
+        <span><%= error %></span>
+      </div>
+    <% } %>
+
+    <form action="/admin/login" method="POST">
+      <div class="form-group">
+        <label for="email" class="form-label">Email Address</label>
+        <input type="email" id="email" name="email" class="form-input" placeholder="admin@engineeroverseas.com" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2xs);">
+          <label for="password" class="form-label" style="margin-bottom: 0;">Password</label>
+        </div>
+        <input type="password" id="password" name="password" class="form-input" placeholder="••••••••" required>
+      </div>
+
+      <div class="form-group" style="display: flex; align-items: center; gap: var(--space-2xs); margin-bottom: var(--space-md);">
+        <input type="checkbox" id="remember" name="remember" style="width: 16px; height: 16px; cursor: pointer;">
+        <label for="remember" style="font-size: var(--font-size-sm); color: var(--color-text-muted); cursor: pointer;">Remember this session</label>
+      </div>
+
+      <button type="submit" class="btn-custom btn-primary" style="width: 100%;">
+        <i data-lucide="log-in" class="lucide-icon-sm"></i>
+        <span>Sign In to Admin Portal</span>
+      </button>
+    </form>
+
+    <div style="margin-top: var(--space-lg); text-align: center; font-size: var(--font-size-xs); color: var(--color-text-subtle);">
+      Protected Area &bull; Restricted Authorized Access Only
+    </div>
+  </main>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/app-icons.js"></script>
+</body>
+</html>

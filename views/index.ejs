@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineer Overseas - Development Environment</title>
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <header style="background: var(--color-secondary); color: var(--color-text-inverse); padding: var(--space-sm) 0;">
+    <div class="container-custom" style="display: flex; align-items: center; justify-content: space-between;">
+      <a href="/" style="display: flex; align-items: center; gap: var(--space-xs); text-decoration: none;">
+        <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" style="max-height: 40px; width: auto; object-fit: contain;">
+      </a>
+      <nav style="display: flex; gap: var(--space-md); align-items: center;">
+        <a href="/" style="color: var(--color-text-inverse);"><i data-lucide="home" class="lucide-icon-sm"></i> Home</a>
+        <a href="/health" style="color: var(--color-text-inverse);"><i data-lucide="activity" class="lucide-icon-sm"></i> Health</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container-custom" style="padding-top: var(--space-xl); padding-bottom: var(--space-xl); flex: 1;">
+    <section class="card-custom" style="max-width: 800px; margin: 0 auto;">
+      <div style="display: flex; align-items: center; gap: var(--space-xs); color: var(--color-primary); margin-bottom: var(--space-xs);">
+        <i data-lucide="check-circle-2" class="lucide-icon-lg"></i>
+        <h2>Development Environment Setup Complete</h2>
+      </div>
+      <p style="color: var(--color-text-muted);">
+        The development toolkit and modular architecture for Engineer Overseas has been configured.
+      </p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-sm); margin-top: var(--space-md);">
+        <div style="padding: var(--space-sm); background: var(--color-bg-subtle); border-radius: var(--radius-md);">
+          <div style="font-weight: bold; margin-bottom: var(--space-3xs); display: flex; align-items: center; gap: var(--space-2xs);">
+            <i data-lucide="layout" class="lucide-icon-sm"></i> Modular Monolith
+          </div>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Express 5 + EJS Layered Setup</span>
+        </div>
+
+        <div style="padding: var(--space-sm); background: var(--color-bg-subtle); border-radius: var(--radius-md);">
+          <div style="font-weight: bold; margin-bottom: var(--space-3xs); display: flex; align-items: center; gap: var(--space-2xs);">
+            <i data-lucide="palette" class="lucide-icon-sm"></i> Design System
+          </div>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Tokens, Global & Responsive CSS</span>
+        </div>
+
+        <div style="padding: var(--space-sm); background: var(--color-bg-subtle); border-radius: var(--radius-md);">
+          <div style="font-weight: bold; margin-bottom: var(--space-3xs); display: flex; align-items: center; gap: var(--space-2xs);">
+            <i data-lucide="shield-check" class="lucide-icon-sm"></i> Playwright & E2E
+          </div>
+          <span style="font-size: var(--font-size-xs); color: var(--color-text-muted);">Responsive Viewport Testing</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer style="background: var(--color-bg-surface); border-top: 1px solid var(--color-border); padding: var(--space-md) 0; text-align: center; color: var(--color-text-muted); font-size: var(--font-size-sm);">
+    <div class="container-custom">
+      &copy; <%= new Date().getFullYear() %> Engineer Overseas. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/app-icons.js"></script>
+</body>
+</html>

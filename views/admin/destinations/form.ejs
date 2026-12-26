@@ -1,0 +1,60 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title"><%= isEdit ? 'Edit Destination' : 'Add New Destination' %></h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Configure region code, country list, and employment requirements.
+    </p>
+  </div>
+  <div class="page-actions">
+    <a href="/admin/destinations" class="btn-custom btn-outline">
+      <i data-lucide="arrow-left" class="lucide-icon-sm"></i>
+      <span>Back to Destinations</span>
+    </a>
+  </div>
+</div>
+
+<form action="<%= isEdit ? '/admin/destinations/' + destination.id + '/edit' : '/admin/destinations' %>" method="POST" class="card-custom" style="max-width: 800px; margin: 0 auto;">
+  <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+
+    <div class="form-group">
+      <label for="title" class="form-label">Region Title (Bengali) <span style="color: var(--color-danger);">*</span></label>
+      <input type="text" id="title" name="title" class="form-input" value="<%= destination.title || '' %>" placeholder="যেমন: মধ্যপ্রাচ্য" required>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+      <div class="form-group">
+        <label for="code" class="form-label">Region Code & Tag</label>
+        <input type="text" id="code" name="code" class="form-input" value="<%= destination.code || '10 / REGION' %>" placeholder="10 / MIDDLE EAST">
+      </div>
+
+      <div class="form-group">
+        <label for="subtitle" class="form-label">Sample Destination Countries</label>
+        <input type="text" id="subtitle" name="subtitle" class="form-input" value="<%= destination.subtitle || '' %>" placeholder="সৌদি আরব · কাতার · সংযুক্ত আরব আমিরাত">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description" class="form-label">Region Key Guidelines & Conditions</label>
+      <textarea id="description" name="description" class="form-textarea" rows="3" placeholder="চুক্তির মেয়াদ, বেতন, আবাসন ও কাজের শর্ত যাচাই করুন।"><%= destination.description || '' %></textarea>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md);">
+      <div class="form-group">
+        <label for="status" class="form-label">Status</label>
+        <select id="status" name="status" class="form-select">
+          <option value="Active" <%= destination.status === 'Active' ? 'selected' : '' %>>Active</option>
+          <option value="Inactive" <%= destination.status === 'Inactive' ? 'selected' : '' %>>Inactive</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="margin-top: var(--space-lg); display: flex; justify-content: flex-end; gap: var(--space-xs);">
+    <a href="/admin/destinations" class="btn-custom btn-outline">Cancel</a>
+    <button type="submit" class="btn-custom btn-primary">
+      <i data-lucide="check" class="lucide-icon-sm"></i>
+      <span><%= isEdit ? 'Save Changes' : 'Create Destination' %></span>
+    </button>
+  </div>
+</form>

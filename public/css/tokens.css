@@ -1,0 +1,112 @@
+/* Engineer Overseas - Design System Tokens (Figma Exact Specifications) */
+
+:root {
+  /* Brand Figma Palette */
+  --color-brand-dark: #012A68;         /* Primary Deep Blue */
+  --color-brand-navy: #013980;         /* Secondary Navy / Accent Blue */
+  --color-brand-orange: #FD5F00;       /* Active Underline & CTA Orange */
+  --color-brand-text: #101827;         /* Main Dark Text */
+  --color-brand-muted: #526177;        /* Subtitle Text */
+  --color-brand-body: #41526C;         /* List Body Text */
+  --color-brand-bg-light: #F2F6FC;     /* Page Intro & Section Background */
+  --color-brand-border: #DFE6F0;       /* Card Border */
+  --color-brand-border-subtle: #DFE8F3; /* Card Border Subtle */
+
+  /* Fallback Standards */
+  --color-primary: var(--color-brand-dark);
+  --color-primary-hover: var(--color-brand-navy);
+  --color-primary-light: #EBF2FA;
+  --color-secondary: var(--color-brand-navy);
+  --color-accent: var(--color-brand-orange);
+  --color-accent-hover: #E05300;
+
+  --color-bg-main: #FFFFFF;
+  --color-bg-surface: #FFFFFF;
+  --color-bg-subtle: var(--color-brand-bg-light);
+  --color-home-bg: #F4F6FA;
+  --color-home-section-alt: #F5F7FA;
+  --color-home-blue-soft: #E9F0FB;
+  --color-home-icon-tile: #E9F1FD;
+  --color-home-note-bg: #DEEAFB;
+  --color-home-card-border: #D7E2F4;
+  --color-home-lang-bg: #F7FAFF;
+  --color-home-lang-border: #C3D2E8;
+  --color-home-success-label: #9C470E;
+  --color-home-success-desc: #665449;
+  --color-border: var(--color-brand-border);
+  --color-border-strong: #CBD5E1;
+
+  --color-secondary-hover: #002D66;
+
+  /* Semantic Status Colors */
+  --color-success: #0F766E;
+  --color-success-bg: #CCFBF1;
+  --color-warning: #B45309;
+  --color-warning-bg: #FEF3C7;
+  --color-danger: #B91C1C;
+  --color-danger-bg: #FEE2E2;
+  --color-info: #1D4ED8;
+  --color-info-bg: #DBEAFE;
+
+  --color-text-main: var(--color-brand-text);
+  --color-text-muted: var(--color-brand-muted);
+  --color-text-subtle: #94A3B8;
+  --color-text-inverse: #FFFFFF;
+
+  /* Fonts */
+  --font-family-bengali: 'Hind Siliguri', -apple-system, sans-serif;
+  --font-family-english: 'Inter', -apple-system, sans-serif;
+  --font-family-base: 'Hind Siliguri', 'Inter', sans-serif;
+
+  /* Typography Scale */
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-4xl: 2.25rem;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-heading: 1.25;
+  --line-height-body: 1.5;
+
+  /* Spacing Scale */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(16, 24, 39, 0.06);
+  --shadow-md: 0 6px 16px rgba(16, 24, 39, 0.08);
+  --shadow-lg: 0 12px 32px rgba(1, 42, 104, 0.12);
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+
+  /* Layout Dimensions */
+  --container-figma-w: 1440px;
+  --container-max-w: 1212px;
+  --container-admin-w: 1400px;
+  --header-figma-height: 103px;
+  --header-height: 68px;
+  --sidebar-width: 260px;
+  --input-height: 44px;
+}

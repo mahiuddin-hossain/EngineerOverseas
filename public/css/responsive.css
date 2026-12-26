@@ -1,0 +1,66 @@
+/* Engineer Overseas - Responsive Breakpoints & Overrides */
+
+/* 360px & 390px - Small to Standard Mobile Viewports */
+@media (max-width: 575.98px) {
+  .container-custom,
+  .container-admin {
+    padding-left: var(--space-xs);
+    padding-right: var(--space-xs);
+  }
+
+  .btn-custom {
+    width: 100%;
+    padding: 0 var(--space-sm);
+  }
+
+  .card-custom {
+    padding: var(--space-sm);
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  /* Prevent text wrapping clipping */
+  h1, h2, h3, p, span, a, td, th {
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+}
+
+/* 768px - Tablet Breakpoint */
+@media (min-width: 576px) and (max-width: 991.98px) {
+  .container-custom,
+  .container-admin {
+    padding-left: var(--space-sm);
+    padding-right: var(--space-sm);
+  }
+
+  .hide-on-tablet {
+    display: none !important;
+  }
+}
+
+/* 1024px & Up - Small Desktop / Laptop */
+@media (min-width: 992px) {
+  .container-custom,
+  .container-admin {
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+
+  .hide-on-desktop {
+    display: none !important;
+  }
+}
+
+/* 1366px & 1920px - Standard to Large Desktop */
+@media (min-width: 1366px) {
+  .container-custom {
+    max-width: var(--container-max-w);
+  }
+
+  .container-admin {
+    max-width: var(--container-admin-w);
+  }
+}

@@ -1,0 +1,1819 @@
+/* Engineer Overseas - Public Website Base Component Styles */
+
+body {
+  font-family: var(--font-family-bengali);
+  background: #FFFFFF;
+  color: var(--color-brand-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================================
+   HEADER & NAVIGATION
+   ============================================================ */
+.figma-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 114px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  min-height: var(--header-figma-height);
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.figma-logo-img {
+  max-height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.figma-primary-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+}
+
+.figma-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  gap: 3px;
+  text-decoration: none;
+}
+
+.figma-nav-label {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #101827;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.figma-nav-item.active .figma-nav-label {
+  color: #013980;
+}
+
+.figma-nav-underline {
+  width: 20px;
+  height: 2px;
+  background: transparent;
+}
+
+.figma-nav-item.active .figma-nav-underline {
+  background: #FD5F00;
+}
+
+/* Header Action Controls */
+.eo-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.eo-mobile-menu-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #012A68;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.eo-mobile-menu-btn:hover {
+  background: #F2F6FC;
+}
+
+/* Header CTA Button */
+.figma-contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  height: 54px;
+  background: #012A68;
+  border-radius: 27px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 17px;
+  line-height: 22px;
+  color: #FFFFFF;
+  text-decoration: none;
+  gap: 8px;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.figma-contact-btn:hover {
+  background: #013980;
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.figma-contact-btn.active-state {
+  background: #FFF0E3;
+  color: #883600;
+}
+
+.figma-contact-btn.active-state:hover {
+  background: #FFE2CB;
+  color: #883600;
+}
+
+/* Language Selector Dropdown */
+.figma-lang-wrapper {
+  position: relative;
+}
+
+.figma-lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: #F2F6FC;
+  border: 1px solid #DFE6F0;
+  border-radius: 20px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #013980;
+  cursor: pointer;
+}
+
+.figma-lang-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(1, 42, 104, 0.12);
+  z-index: 1050;
+  overflow: hidden;
+  min-width: 120px;
+}
+
+.figma-lang-menu.show {
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-lang-option {
+  background: none;
+  border: none;
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  font-size: 14px;
+  color: #526177;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.figma-lang-option:hover,
+.figma-lang-option.active {
+  background: #F2F6FC;
+  color: #012A68;
+  font-weight: 700;
+}
+
+/* Mobile Off-Canvas Drawer Navigation (< 991px) */
+.eo-mobile-backdrop {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(1, 42, 104, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1999;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.eo-mobile-backdrop.active {
+  display: block;
+  opacity: 1;
+}
+
+.eo-mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-width: 85vw;
+  height: 100vh;
+  background: #FFFFFF;
+  box-shadow: -10px 0 30px rgba(1, 42, 104, 0.18);
+  z-index: 2000;
+  transform: translateX(100%);
+  transition: transform 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.eo-mobile-drawer.active {
+  transform: translateX(0);
+}
+
+.eo-mobile-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #DFE6F0;
+  margin-bottom: 20px;
+}
+
+.eo-mobile-drawer-close {
+  background: #F2F6FC;
+  border: none;
+  color: #012A68;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.eo-mobile-drawer-close:hover {
+  background: #DFE6F0;
+}
+
+.eo-mobile-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.eo-mobile-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #101827;
+  text-decoration: none;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.eo-mobile-nav-link:hover,
+.eo-mobile-nav-link.active {
+  background: #F2F6FC;
+  color: #013980;
+}
+
+.eo-mobile-cta {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 10px;
+}
+
+/* ============================================================
+   PAGE HERO SECTIONS
+   ============================================================ */
+.figma-page-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 44px 114px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #F2F6FC;
+  box-sizing: border-box;
+}
+
+.figma-about-hero {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 55px 114px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #F2F6FC;
+  box-sizing: border-box;
+  gap: 40px;
+}
+
+.figma-about-hero-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 584px;
+}
+
+.figma-about-hero-img {
+  width: 100%;
+  max-width: 548px;
+  height: 315px;
+  object-fit: cover;
+  border-radius: 18px;
+  background-color: #DCE9FC;
+}
+
+.figma-page-intro.peach-bg {
+  background: #FFF3E9;
+}
+
+.figma-breadcrumb.peach-text {
+  color: #8D4216;
+}
+
+.figma-section-label-en.peach-text {
+  color: #8D4216;
+}
+
+.figma-page-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 10px;
+  max-width: 1120px;
+}
+
+.figma-breadcrumb {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #013980;
+  text-decoration: none;
+}
+
+.figma-brand-accent-line {
+  width: 27px;
+  height: 3px;
+  background: #FD5F00;
+}
+
+.figma-section-label-en {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: #013980;
+  text-transform: uppercase;
+}
+
+.figma-page-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 46px;
+  line-height: 58px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-page-subtitle {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 28px;
+  color: #526177;
+  max-width: 950px;
+  margin: 0;
+}
+
+/* ============================================================
+   SERVICES DIRECTORY GRID
+   ============================================================ */
+.figma-service-directory {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.figma-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 540px), 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.figma-service-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 19px;
+  overflow: hidden;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.figma-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(1, 42, 104, 0.08);
+}
+
+.figma-service-photo {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  border-radius: 19px 19px 0px 0px;
+  background-color: var(--color-brand-bg-light);
+}
+
+.figma-service-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 24px 26px;
+  gap: 14px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.figma-service-card-title {
+  font-family: 'Inter', 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 30px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-included-services {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 6px;
+  width: 100%;
+  list-style: none;
+  margin: 0;
+}
+
+.figma-service-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0px;
+  gap: 10px;
+  width: 100%;
+}
+
+.figma-list-marker {
+  width: 5px;
+  height: 5px;
+  background: #013980;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.figma-service-text {
+  font-family: 'Inter', 'Hind Siliguri', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  color: #41526C;
+}
+
+/* ============================================================
+   DESTINATIONS REGIONAL DIRECTORY
+   ============================================================ */
+.figma-destinations-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 28px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.figma-destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.figma-destination-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 270px 22px 24px;
+  min-height: 460px;
+  background: #012A68;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.figma-destination-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(1, 42, 104, 0.12);
+}
+
+.figma-dest-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  z-index: 0;
+  background-color: #012A68;
+}
+
+.figma-dest-fade {
+  position: absolute;
+  top: 130px;
+  left: 0;
+  width: 100%;
+  height: 140px;
+  background: linear-gradient(180deg, rgba(1, 42, 104, 0) 0%, #012A68 100%);
+  z-index: 1;
+}
+
+.figma-dest-code {
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: #DCE9FC;
+  z-index: 2;
+  margin-bottom: 4px;
+}
+
+.figma-dest-title {
+  position: relative;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 34px;
+  color: #FFFFFF;
+  z-index: 2;
+  margin: 0 0 6px 0;
+}
+
+.figma-dest-desc {
+  position: relative;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  color: #DCE9FC;
+  z-index: 2;
+  margin: 0 0 16px 0;
+}
+
+.figma-dest-countries-label {
+  position: relative;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #E2EDFF;
+  z-index: 2;
+  margin: 0;
+}
+
+/* ============================================================
+   WORK AREAS / SECTORS GRID
+   ============================================================ */
+.figma-sectors-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #F2F6FC;
+  box-sizing: border-box;
+}
+
+.figma-sectors-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.figma-sector-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 10px 10px 24px;
+  min-height: 330px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 18px;
+}
+
+.figma-sector-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #F2F6FC;
+  margin-bottom: 14px;
+}
+
+.figma-sector-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.figma-sector-cat {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  color: #013980;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.figma-sector-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  line-height: 32px;
+  color: #012A68;
+  margin: 0 0 4px 0;
+}
+
+.figma-sector-roles {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  color: #526177;
+  margin: 0 0 14px 0;
+}
+
+.figma-sector-accent {
+  width: 24px;
+  height: 3px;
+  background: #FD5F00;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   VISA SUCCESS CASES
+   ============================================================ */
+.figma-visa-cases-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #FFFAF6;
+  box-sizing: border-box;
+}
+
+.figma-visa-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.figma-visa-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 310px 24px 22px;
+  gap: 6px;
+  min-height: 480px;
+  background: #FD5F00;
+  border-radius: 18px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.figma-visa-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  z-index: 0;
+  background-color: #012A68;
+}
+
+.figma-visa-amber-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(253, 95, 0, 0) 0%, rgba(253, 95, 0, 0) 53%, rgba(253, 95, 0, 0.14) 58%, rgba(253, 95, 0, 0.66) 62.5%, #FD5F00 66.8%, #FD5F00 100%);
+  z-index: 1;
+}
+
+.figma-flag-badge {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  width: 54px;
+  height: 38px;
+  background: #FFFFFF;
+  box-shadow: 0px 2px 6px rgba(33, 20, 13, 0.24);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.figma-flag-img {
+  width: 50px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.figma-visa-dest-row {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  z-index: 2;
+}
+
+.figma-visa-dest-name {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #FFF4E8;
+}
+
+.figma-case-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  background: rgba(255, 230, 167, 0.14);
+  border-radius: 20px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 18px;
+  color: #FFF8F1;
+}
+
+.figma-visa-role {
+  position: relative;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 36px;
+  color: #FFFFFF;
+  margin: 0;
+  z-index: 3;
+}
+
+.figma-visa-desc {
+  position: relative;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #FFF0E2;
+  margin: 0;
+  z-index: 3;
+}
+
+/* ============================================================
+   CAREER GUIDES & FAQ
+   ============================================================ */
+.figma-guide-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.figma-guide-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 8px 8px 20px;
+  gap: 16px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 16px;
+}
+
+.figma-guide-card-photo {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  background-color: #F2F6FC;
+}
+
+.figma-guide-card-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px 12px;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.figma-guide-card-cat {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #013980;
+}
+
+.figma-guide-card-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 30px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-guide-card-desc {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #526177;
+  margin: 0;
+}
+
+.figma-steps-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #F2F6FC;
+  box-sizing: border-box;
+}
+
+.figma-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.figma-step-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
+  min-height: 200px;
+  background: #FFFFFF;
+  border: 1px solid #D7E2F4;
+  border-radius: 18px;
+}
+
+.figma-step-icon-tile {
+  width: 52px;
+  height: 52px;
+  background: #E9F1FD;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #012A68;
+  margin-bottom: 10px;
+}
+
+.figma-step-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 22px;
+  color: #204E8C;
+}
+
+.figma-step-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: #012A68;
+  margin: 0 0 4px 0;
+}
+
+.figma-step-desc {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  color: #4A5C77;
+  margin: 0;
+}
+
+.figma-country-note-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 22px;
+  gap: 4px;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid #DFE8F3;
+  margin-top: 8px;
+}
+
+.figma-country-note-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 28px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-country-note-body {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #526177;
+  margin: 0;
+}
+
+.figma-faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.figma-faq-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 18px 20px 20px;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 16px;
+}
+
+.figma-faq-question {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 28px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-faq-answer {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #526177;
+  margin: 0;
+}
+
+/* ============================================================
+   CONTACT INFO & SHARE CARDS
+   ============================================================ */
+.figma-contact-info-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.figma-contact-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.figma-contact-card-blue {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  gap: 8px;
+  background: #012A68;
+  border-radius: 18px;
+  color: #FFFFFF;
+  word-break: break-word;
+}
+
+.figma-contact-card-light {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  gap: 8px;
+  background: #F2F6FC;
+  border-radius: 18px;
+  color: #012A68;
+  word-break: break-word;
+}
+
+.figma-contact-card-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.figma-contact-card-value {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 34px;
+  word-break: break-word;
+}
+
+.figma-contact-card-desc {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  margin: 0;
+}
+
+.figma-contact-form-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 32px;
+  gap: 20px;
+  background: #FFFFFF;
+  border: 1px solid #DFE6F0;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(1, 42, 104, 0.05);
+  width: 100%;
+}
+
+.figma-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.figma-form-label {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: #012A68;
+}
+
+.figma-form-input,
+.figma-form-select,
+.figma-form-textarea {
+  width: 100%;
+  padding: 14px 18px;
+  background: #F8FAFC;
+  border: 1px solid #DFE6F0;
+  border-radius: 12px;
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  font-size: 16px;
+  color: #101827;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.figma-form-input:focus,
+.figma-form-select:focus,
+.figma-form-textarea:focus {
+  outline: none;
+  border-color: #013980;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(1, 57, 128, 0.12);
+}
+
+.figma-form-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 40px;
+  background: #FD5F00;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 28px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.figma-form-submit-btn:hover {
+  background: #E05300;
+  transform: translateY(-2px);
+}
+
+.figma-alert-success {
+  width: 100%;
+  padding: 16px 20px;
+  background: #E6F4EA;
+  border: 1px solid #A8DADC;
+  border-radius: 12px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: #137333;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+}
+
+.figma-what-to-share-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 50px 114px;
+  gap: 24px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #F2F6FC;
+  box-sizing: border-box;
+}
+
+.figma-share-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+.figma-share-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 22px;
+  gap: 8px;
+  background: #FFFFFF;
+  border: 1px solid #DFE8F3;
+  border-radius: 16px;
+}
+
+.figma-share-card-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  color: #013980;
+}
+
+.figma-share-card-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 32px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-share-card-desc {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #526177;
+  margin: 0;
+}
+
+.figma-company-profile-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 58px;
+  width: 100%;
+}
+
+.figma-company-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 626px;
+}
+
+.figma-company-overview {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  color: #526177;
+  margin: 0;
+}
+
+.figma-our-role-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 28px;
+  gap: 12px;
+  background: #F2F6FC;
+  border-radius: 17px;
+  flex: 1;
+}
+
+.figma-role-heading {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 36px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-role-support {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 28px;
+  color: #526177;
+  margin: 0;
+}
+
+.figma-approach-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 60px 114px;
+  gap: 32px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.figma-team-directory-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 64px 114px;
+  gap: 36px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #FFFFFF;
+  box-sizing: border-box;
+}
+
+.figma-team-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 100%;
+}
+
+.figma-team-accent {
+  width: 28px;
+  height: 3px;
+  background: #F76808;
+  border-radius: 1.5px;
+}
+
+.figma-team-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+}
+
+.figma-team-group-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 36px;
+  color: #012A68;
+  margin: 0;
+}
+
+.figma-team-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+.figma-team-card {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #091523;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.figma-team-card-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #203A56 0%, #142C43 50%, #0B192A 100%);
+  z-index: 0;
+}
+
+.figma-photo-pill {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 6px 14px;
+  gap: 8px;
+  position: absolute;
+  top: calc(50% - 19px - 17px);
+  left: calc(50% - 68px);
+  background: rgba(255, 255, 255, 0.065);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 30px;
+  z-index: 1;
+}
+
+.figma-photo-label {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 22px;
+  color: #D6E3F2;
+}
+
+.figma-team-contrast-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 198px;
+  background: linear-gradient(180deg, rgba(5, 12, 22, 0) 0%, rgba(5, 12, 22, 0.65) 40%, #050C16 100%);
+  z-index: 2;
+}
+
+.figma-team-info {
+  position: absolute;
+  bottom: 22px;
+  left: 26px;
+  right: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 3;
+}
+
+.figma-team-name {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 38px;
+  color: #FFFFFF;
+  margin: 0;
+}
+
+.figma-team-role {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 26px;
+  color: #DCE6F2;
+  margin: 0;
+}
+
+.figma-team-contact {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 22px;
+  color: #B9CAE0;
+  margin: 0;
+}
+
+.figma-sample-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  background: #F2F6FC;
+  border-radius: 6px;
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: #013980;
+}
+
+/* ============================================================
+   FOOTER COMPONENT BASE STYLES
+   ============================================================ */
+.figma-footer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  width: 100%;
+  max-width: var(--container-figma-w);
+  margin: 0 auto;
+  background: #FFFFFF;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.figma-contact-banner {
+  width: calc(100% - 228px);
+  margin: 40px 114px;
+  background: linear-gradient(90deg, #012A68 0%, #013980 100%);
+  border-radius: 20px;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.figma-banner-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.12em;
+  color: #DCE9FC;
+  text-transform: uppercase;
+}
+
+.figma-banner-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 44px;
+  color: #FFFFFF;
+  margin: 6px 0;
+}
+
+.figma-banner-subtext {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #DCE9FC;
+  margin: 0;
+}
+
+.figma-banner-phone-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 32px;
+  background: #FD5F00;
+  border-radius: 26px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 24px;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.figma-banner-phone-btn:hover {
+  background: #E05300;
+  color: #FFFFFF;
+  transform: scale(1.02);
+}
+
+.figma-footer-content {
+  padding: 36px 114px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+.figma-footer-col-title {
+  font-family: 'Hind Siliguri', sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  line-height: 28px;
+  color: #012A68;
+  margin-bottom: 14px;
+}
+
+.figma-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.figma-footer-link-item {
+  font-family: 'Hind Siliguri', 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 22px;
+  color: #526177;
+  text-decoration: none;
+}
+
+.figma-footer-link-item:hover {
+  color: #013980;
+}
+
+.figma-footer-divider {
+  width: calc(100% - 228px);
+  margin: 0 114px;
+  height: 1px;
+  background: #DFE6F0;
+}
+
+.figma-footer-bottom {
+  padding: 22px 114px 36px 114px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.figma-footer-copy {
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 18px;
+  color: #526177;
+}
+
+.figma-footer-tag {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 16px;
+  color: #013980;
+  letter-spacing: 0.05em;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINT OVERRIDES
+   ============================================================ */
+@media (max-width: 1200px) {
+  .figma-header,
+  .figma-page-intro,
+  .figma-about-hero,
+  .figma-service-directory,
+  .figma-destinations-section,
+  .figma-approach-section,
+  .figma-team-directory-section,
+  .figma-sectors-section,
+  .figma-visa-cases-section,
+  .figma-steps-section,
+  .figma-contact-info-section,
+  .figma-what-to-share-section,
+  .figma-get-ready-section,
+  .figma-footer-content,
+  .figma-footer-bottom {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+
+  .figma-contact-banner,
+  .figma-footer-divider {
+    width: calc(100% - 64px);
+    margin-left: 32px;
+    margin-right: 32px;
+  }
+}
+
+@media (max-width: 991px) {
+  .figma-header {
+    padding: 16px 24px;
+  }
+
+  .eo-desktop-nav {
+    display: none !important;
+  }
+
+  .eo-header-cta {
+    display: none !important;
+  }
+
+  .eo-mobile-menu-btn {
+    display: inline-flex !important;
+  }
+
+  .figma-destinations-grid,
+  .figma-sectors-grid,
+  .figma-visa-grid,
+  .figma-guide-cards-grid,
+  .figma-faq-grid,
+  .figma-share-cards-grid,
+  .figma-team-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figma-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .figma-page-title {
+    font-size: 34px;
+    line-height: 44px;
+  }
+
+  .figma-page-subtitle {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .figma-about-hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .figma-company-profile-row {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .figma-contact-banner {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    padding: 24px 20px;
+  }
+
+  .figma-footer-content {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+
+  .figma-footer-bottom {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 575px) {
+  .figma-header,
+  .figma-page-intro,
+  .figma-about-hero,
+  .figma-service-directory,
+  .figma-destinations-section,
+  .figma-approach-section,
+  .figma-team-directory-section,
+  .figma-sectors-section,
+  .figma-visa-cases-section,
+  .figma-steps-section,
+  .figma-contact-info-section,
+  .figma-what-to-share-section,
+  .figma-get-ready-section,
+  .figma-footer-content,
+  .figma-footer-bottom {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .figma-destinations-grid,
+  .figma-sectors-grid,
+  .figma-visa-grid,
+  .figma-guide-cards-grid,
+  .figma-faq-grid,
+  .figma-share-cards-grid,
+  .figma-team-cards-grid,
+  .figma-steps-grid,
+  .figma-services-grid,
+  .figma-contact-channels-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .figma-contact-banner,
+  .figma-footer-divider {
+    width: calc(100% - 32px);
+    margin-left: 16px;
+    margin-right: 16px;
+  }
+
+  .figma-footer-content {
+    grid-template-columns: 1fr;
+  }
+
+  .figma-banner-phone-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .figma-contact-form-card {
+    padding: 20px 16px;
+  }
+
+  .figma-contact-card-value {
+    font-size: 20px;
+    line-height: 30px;
+  }
+}

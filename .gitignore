@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Environment variables & secrets
+.env
+.env.local
+*.pem
+
+# Uploaded Files
+public/uploads/*
+!public/uploads/.gitkeep
+
+# Testing & Reports
+reports/
+test-results/
+playwright-report/
+.lighthouseci/
+
+# Logs & Runtime
+logs/
+*.log
+npm-debug.log*
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.suo
+*.user

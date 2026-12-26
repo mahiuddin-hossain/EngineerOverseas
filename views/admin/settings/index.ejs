@@ -1,0 +1,56 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Site Settings & Contact Info</h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Manage company branding, public hotline numbers, and SEO defaults.
+    </p>
+  </div>
+</div>
+
+<form action="/admin/settings" method="POST" class="card-custom" style="max-width: 800px; margin: 0 auto;">
+  <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+
+    <div class="form-group">
+      <label for="siteName" class="form-label">Brand Name</label>
+      <input type="text" id="siteName" name="siteName" class="form-input" value="<%= settings.siteName %>" required>
+    </div>
+
+    <div class="form-group">
+      <label for="banglaTagline" class="form-label">Bangla Main Tagline</label>
+      <input type="text" id="banglaTagline" name="banglaTagline" class="form-input" value="<%= settings.banglaTagline %>" required>
+    </div>
+
+    <div class="form-group">
+      <label for="supportingMessage" class="form-label">Supporting Message</label>
+      <input type="text" id="supportingMessage" name="supportingMessage" class="form-input" value="<%= settings.supportingMessage %>" required>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-md);">
+      <div class="form-group">
+        <label for="phone1" class="form-label">Official Phone 1</label>
+        <input type="text" id="phone1" name="phone1" class="form-input" value="<%= settings.phone1 %>">
+      </div>
+      <div class="form-group">
+        <label for="phone2" class="form-label">Official Phone 2</label>
+        <input type="text" id="phone2" name="phone2" class="form-input" value="<%= settings.phone2 %>">
+      </div>
+      <div class="form-group">
+        <label for="phone3" class="form-label">Official Phone 3</label>
+        <input type="text" id="phone3" name="phone3" class="form-input" value="<%= settings.phone3 %>">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="email" class="form-label">Contact Email</label>
+      <input type="email" id="email" name="email" class="form-input" value="<%= settings.email %>">
+    </div>
+
+  </div>
+
+  <div style="margin-top: var(--space-lg); display: flex; justify-content: flex-end; gap: var(--space-xs);">
+    <button type="submit" class="btn-custom btn-primary" style="background: #FD5F00; border-color: #FD5F00;">
+      <i data-lucide="check" class="lucide-icon-sm"></i>
+      <span>Save Settings</span>
+    </button>
+  </div>
+</form>

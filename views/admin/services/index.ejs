@@ -1,0 +1,117 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Services Catalogue</h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Create, edit, and publish services offered by Engineer Overseas.
+    </p>
+  </div>
+  <div class="page-actions">
+    <a href="/admin/services/new" class="btn-custom btn-primary">
+      <i data-lucide="plus" class="lucide-icon-sm"></i>
+      <span>Add New Service</span>
+    </a>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-header-toolbar">
+    <form action="/admin/services" method="GET" style="display: flex; gap: var(--space-xs); align-items: center; flex: 1; min-width: 260px; margin: 0;">
+      <input type="text" name="search" class="form-input" value="<%= selectedSearch || '' %>" placeholder="Search service title..." style="max-width: 280px; min-height: 36px;">
+      <select name="category" class="form-select" onchange="this.form.submit()" style="max-width: 220px; min-height: 36px;">
+        <option value="">All Categories</option>
+        <option value="Manpower & Recruitment" <%= selectedCategory === 'Manpower & Recruitment' ? 'selected' : '' %>>Manpower & Recruitment</option>
+        <option value="Visa & Documentation" <%= selectedCategory === 'Visa & Documentation' ? 'selected' : '' %>>Visa & Documentation</option>
+        <option value="Medical Services" <%= selectedCategory === 'Medical Services' ? 'selected' : '' %>>Medical Services</option>
+        <option value="BMET & Clearance" <%= selectedCategory === 'BMET & Clearance' ? 'selected' : '' %>>BMET & Clearance</option>
+        <option value="Travel & Air Ticketing" <%= selectedCategory === 'Travel & Air Ticketing' ? 'selected' : '' %>>Travel & Air Ticketing</option>
+        <option value="Hajj & Umrah" <%= selectedCategory === 'Hajj & Umrah' ? 'selected' : '' %>>Hajj & Umrah</option>
+      </select>
+      <button type="submit" class="btn-custom btn-outline" style="min-height: 36px; padding: 0 var(--space-xs);">
+        <i data-lucide="search" class="lucide-icon-sm"></i>
+      </button>
+    </form>
+    <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+      Total Active Services: <strong><%= services ? services.length : 0 %></strong>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Order</th>
+          <th>Service Name</th>
+          <th>Category</th>
+          <th>Features</th>
+          <th>Status</th>
+          <th style="text-align: right;">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (services && services.length > 0) { %>
+          <% services.forEach(service => { %>
+            <tr>
+              <td style="font-weight: var(--font-weight-bold); color: var(--color-text-muted); width: 60px;">
+                #<%= service.display_order %>
+              </td>
+              <td style="font-weight: var(--font-weight-semibold);">
+                <div style="display: flex; align-items: center; gap: var(--space-xs);">
+                  <div style="width: 32px; height: 32px; border-radius: var(--radius-sm); background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center;">
+                    <i data-lucide="<%= service.icon_name || 'briefcase' %>" class="lucide-icon-sm"></i>
+                  </div>
+                  <div>
+                    <div><%= service.title %></div>
+                    <div style="font-size: var(--font-size-xs); color: var(--color-text-subtle); font-weight: normal;"><%= service.slug %></div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="badge-custom badge-info"><%= service.category %></span>
+              </td>
+              <td style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+                <% if (Array.isArray(service.features)) { %>
+                  <%= service.features.length %> sub-services
+                <% } else { %>
+                  1 feature
+                <% } %>
+              </td>
+              <td>
+                <% if (service.status === 'Published') { %>
+                  <span class="badge-custom badge-success">Published</span>
+                <% } else if (service.status === 'Draft') { %>
+                  <span class="badge-custom badge-warning">Draft</span>
+                <% } else { %>
+                  <span class="badge-custom badge-danger">Archived</span>
+                <% } %>
+
+                <% if (service.is_featured) { %>
+                  <span class="badge-custom badge-warning" style="margin-left: 4px;">Featured</span>
+                <% } %>
+              </td>
+              <td style="text-align: right;">
+                <div style="display: inline-flex; gap: var(--space-3xs);">
+                  <a href="/admin/services/<%= service.id %>/edit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: var(--font-size-xs);" title="Edit Service">
+                    <i data-lucide="edit-3" class="lucide-icon-sm"></i> Edit
+                  </a>
+                  <form action="/admin/services/<%= service.id %>/delete" method="POST" style="display: inline;">
+                    <button type="submit" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: var(--font-size-xs); color: var(--color-danger);" data-confirm-delete data-confirm-title="Delete Service" data-confirm-body="Are you sure you want to remove <%= service.title %>?">
+                      <i data-lucide="trash-2" class="lucide-icon-sm"></i> Delete
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="6" style="text-align: center; padding: var(--space-xl); color: var(--color-text-muted);">
+              <i data-lucide="briefcase" class="lucide-icon-xl" style="margin-bottom: var(--space-xs); opacity: 0.5;"></i>
+              <div style="font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--color-text-main);">No Services Found</div>
+              <p style="margin-top: var(--space-3xs); font-size: var(--font-size-xs);">Try adjusting your search filter or add a new service.</p>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,154 @@
+<!-- Page Introduction Hero -->
+<section class="figma-page-intro">
+  <div class="figma-page-heading">
+    <a href="/" class="figma-breadcrumb">হোম / যোগাযোগ</a>
+    <div class="figma-brand-accent-line"></div>
+    <div class="figma-section-label-en">CONTACT</div>
+    <h1 class="figma-page-title">যোগাযোগ করুন</h1>
+    <p class="figma-page-subtitle">বিদেশে কাজের প্রস্তুতি বা জনবল নিয়োগ নিয়ে কথা বলুন।</p>
+  </div>
+</section>
+
+<!-- Contact Details Section ("কথা বলার উপায়") -->
+<section class="figma-contact-info-section">
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <div class="figma-section-label-en">CONTACT DETAILS</div>
+    <h2 style="font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 42px; line-height: 55px; color: #012A68; margin: 0;">কথা বলার উপায়</h2>
+  </div>
+
+  <div class="figma-contact-channels-grid">
+    <!-- Phone Contact Card -->
+    <div class="figma-contact-card-blue" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+      <div class="figma-contact-card-label">CALL ENGINEER OVERSEAS</div>
+      <div class="figma-contact-card-value" style="font-size: 24px; line-height: 36px; word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+        <% if (locals.contactInfo && contactInfo.phones && contactInfo.phones.length > 0) { %>
+          <% contactInfo.phones.forEach(p => { %>
+            <div><%= p.phone_number %></div>
+          <% }) %>
+        <% } else { %>
+          <div>01410 414402 &bull; 01749 842483</div>
+          <div style="font-size: 20px; opacity: 0.9;">+880 1516-763320</div>
+        <% } %>
+      </div>
+      <p class="figma-contact-card-desc">আপনার প্রশ্ন, কাজের অভিজ্ঞতা বা নিয়োগের চাহিদা জানাতে ফোন করুন।</p>
+    </div>
+
+    <!-- Website, Email & Location Card -->
+    <div class="figma-contact-card-light" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+      <div class="figma-contact-card-label">EMAIL & LOCATION</div>
+      <div class="figma-contact-card-value" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+        <% if (locals.contactInfo && contactInfo.primaryEmail) { %>
+          <%= contactInfo.primaryEmail.email_address %>
+        <% } else { %>
+          engineeroverseas.com
+        <% } %>
+      </div>
+      <p class="figma-contact-card-desc" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+        <% if (locals.contactInfo && contactInfo.primaryOffice) { %>
+          <%= contactInfo.primaryOffice.address %>, <%= contactInfo.primaryOffice.city %>, <%= contactInfo.primaryOffice.country %>
+        <% } else { %>
+          বাংলাদেশ
+        <% } %>
+      </p>
+
+      <!-- WhatsApp Direct Chat Link if available -->
+      <% if (locals.contactInfo && contactInfo.whatsapp && contactInfo.whatsapp.length > 0) { %>
+        <div style="margin-top: 12px;">
+          <a href="<%= contactInfo.whatsapp[0].wa_link %>" target="_blank" class="btn-custom btn-primary" style="background: #137333; border-color: #137333; font-size: 14px; padding: 6px 16px; border-radius: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box;">
+            <i data-lucide="message-square" class="lucide-icon-sm" style="flex-shrink: 0;"></i>
+            <span>WhatsApp-এ মেসেজ পাঠান</span>
+          </a>
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- Interactive Contact Form Section ("বার্তা পাঠান") -->
+<section class="figma-service-directory" style="background: #FFFFFF; padding-top: 0; box-sizing: border-box; overflow: hidden; width: 100%;">
+  <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px;">
+    <div class="figma-section-label-en">SEND A MESSAGE</div>
+    <h2 style="font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 38px; line-height: 48px; color: #012A68; margin: 0;">সরাসরি বার্তা পাঠান</h2>
+    <p style="font-family: 'Hind Siliguri', sans-serif; font-size: 18px; color: #526177; margin: 0;">নিচের ফর্মে আপনার তথ্য পূরণ করুন, আমাদের প্রতিনিধি খুব শীঘ্রই আপনার সাথে যোগাযোগ করবেন।</p>
+  </div>
+
+  <% if (locals.successMessage) { %>
+    <div class="figma-alert-success" style="box-sizing: border-box; width: 100%; max-width: 100%; overflow: hidden; word-break: break-word;">
+      <i data-lucide="check-circle" class="lucide-icon-md" style="flex-shrink: 0;"></i>
+      <span style="flex: 1; min-width: 0; word-break: break-word; overflow-wrap: break-word;"><%= successMessage %></span>
+    </div>
+  <% } %>
+
+  <div class="figma-contact-form-card" style="box-sizing: border-box; width: 100%; max-width: 100%; overflow: hidden;">
+    <form action="/contact" method="POST" style="width: 100%; display: flex; flex-direction: column; gap: 20px; box-sizing: border-box;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; width: 100%;">
+        <!-- Full Name -->
+        <div class="figma-form-group">
+          <label for="full_name" class="figma-form-label">আপনার নাম <span style="color: #FD5F00;">*</span></label>
+          <input type="text" id="full_name" name="full_name" class="figma-form-input" placeholder="যেমন: তানভীর হোসেন" required>
+        </div>
+
+        <!-- Phone Number -->
+        <div class="figma-form-group">
+          <label for="phone" class="figma-form-label">ফোন নম্বর <span style="color: #FD5F00;">*</span></label>
+          <input type="tel" id="phone" name="phone" class="figma-form-input" placeholder="যেমন: 01711-223344" required>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; width: 100%;">
+        <!-- Email Address -->
+        <div class="figma-form-group">
+          <label for="email" class="figma-form-label">ইমেইল ঠিকানা (ঐচ্ছিক)</label>
+          <input type="email" id="email" name="email" class="figma-form-input" placeholder="যেমন: example@domain.com">
+        </div>
+
+        <!-- Subject Dropdown -->
+        <div class="figma-form-group">
+          <label for="subject" class="figma-form-label">বিষয় / আগ্রহের বিষয়</label>
+          <select id="subject" name="subject" class="figma-form-select" style="max-width: 100%; text-overflow: ellipsis; overflow: hidden;">
+            <option value="কর্মপ্রার্থী">কর্মপ্রার্থী (Job Seeker)</option>
+            <option value="নিয়োগদাতা">নিয়োগদাতা (Employer)</option>
+            <option value="ভিসা প্রসেসিং">ভিসা প্রসেসিং (Visa Processing)</option>
+            <option value="সাধারণ জিজ্ঞাসা">সাধারণ জিজ্ঞাসা (General Enquiry)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Message Area -->
+      <div class="figma-form-group">
+        <label for="message" class="figma-form-label">আপনার বার্তা / বিস্তারিত বিবরণ <span style="color: #FD5F00;">*</span></label>
+        <textarea id="message" name="message" rows="4" class="figma-form-textarea" placeholder="আপনার প্রশ্ন, কাজের অভিজ্ঞতা বা নিয়োগের প্রয়োজনীয় বিবরণ লিখুন..." required></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div style="margin-top: 10px;">
+        <button type="submit" class="figma-form-submit-btn">
+          <span>বার্তা পাঠান</span>
+          <i data-lucide="send" class="lucide-icon-sm"></i>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- What to share Section ("কী তথ্য জানাবেন") -->
+<section class="figma-what-to-share-section">
+  <div style="display: flex; flex-direction: column; gap: 6px;">
+    <div class="figma-section-label-en">BEFORE YOU CONTACT US</div>
+    <h2 style="font-family: 'Hind Siliguri', sans-serif; font-weight: 700; font-size: 42px; line-height: 55px; color: #012A68; margin: 0;">কী তথ্য জানাবেন</h2>
+  </div>
+
+  <div class="figma-share-cards-grid">
+    <div class="figma-share-card">
+      <span class="figma-share-card-label">01 / JOB SEEKERS</span>
+      <h3 class="figma-share-card-title">কর্মপ্রার্থীদের জন্য</h3>
+      <p class="figma-share-card-desc">আপনার পেশা, অভিজ্ঞতা, পছন্দের কাজের ক্ষেত্র ও গন্তব্য উল্লেখ করুন। প্রথম আলোচনায় প্রয়োজন ছাড়া ব্যক্তিগত নথি শেয়ার করবেন না।</p>
+    </div>
+
+    <div class="figma-share-card">
+      <span class="figma-share-card-label">02 / EMPLOYERS</span>
+      <h3 class="figma-share-card-title">নিয়োগদাতাদের জন্য</h3>
+      <p class="figma-share-card-desc">প্রতিষ্ঠানের নাম, পদের ধরন, প্রয়োজনীয় কর্মীর সংখ্যা ও প্রত্যাশিত নিয়োগের সময়সীমা জানান।</p>
+    </div>
+  </div>
+</section>

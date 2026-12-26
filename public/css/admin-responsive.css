@@ -1,0 +1,37 @@
+/* Engineer Overseas - Admin Panel Responsive Overrides */
+
+@media (max-width: 991.98px) {
+  .admin-sidebar {
+    transform: translateX(-100%);
+  }
+
+  .admin-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .admin-main {
+    margin-left: 0 !important;
+  }
+
+  .sidebar-overlay.show {
+    display: block;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  .admin-content {
+    padding: 16px;
+  }
+}
+
+@media (min-width: 992px) {
+  .admin-sidebar {
+    transform: translateX(0) !important;
+  }
+
+  .hide-on-desktop {
+    display: none !important;
+  }
+}

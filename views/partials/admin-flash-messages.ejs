@@ -1,0 +1,13 @@
+<% if (locals.flashSuccess) { %>
+  <div class="admin-alert alert-success" style="margin: 16px 24px 0 24px; padding: 12px 18px; background: #E6F4EA; border: 1px solid #A8DADC; border-radius: 10px; color: #137333; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+    <i data-lucide="check-circle" class="lucide-icon-sm"></i>
+    <span><%= flashSuccess %></span>
+  </div>
+<% } %>
+
+<% if (locals.flashError) { %>
+  <div class="admin-alert alert-error" style="margin: 16px 24px 0 24px; padding: 12px 18px; background: #FCE8E6; border: 1px solid #F5C2C7; border-radius: 10px; color: #C5221F; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+    <i data-lucide="alert-triangle" class="lucide-icon-sm"></i>
+    <span><%= flashError %></span>
+  </div>
+<% } %>

@@ -1,0 +1,15 @@
+<% if (locals.pagination && pagination.totalPages > 1) { %>
+  <div class="admin-pagination" style="display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-top: 1px solid var(--color-border); font-size: 13px; color: var(--color-text-muted);">
+    <div>
+      Showing page <strong><%= pagination.currentPage %></strong> of <strong><%= pagination.totalPages %></strong> (<%= pagination.totalRecords %> total records)
+    </div>
+    <div style="display: flex; gap: 6px;">
+      <% if (pagination.currentPage > 1) { %>
+        <a href="?page=<%= pagination.currentPage - 1 %>" class="btn-custom btn-outline" style="padding: 4px 10px; min-height: 32px; font-size: 13px;">Previous</a>
+      <% } %>
+      <% if (pagination.currentPage < pagination.totalPages) { %>
+        <a href="?page=<%= pagination.currentPage + 1 %>" class="btn-custom btn-outline" style="padding: 4px 10px; min-height: 32px; font-size: 13px;">Next</a>
+      <% } %>
+    </div>
+  </div>
+<% } %>

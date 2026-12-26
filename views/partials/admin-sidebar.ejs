@@ -1,0 +1,119 @@
+<aside class="admin-sidebar" id="adminSidebar">
+  <div class="sidebar-header">
+    <a href="/admin/dashboard" class="sidebar-brand">
+      <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" class="sidebar-logo-img">
+      <span class="brand-badge">ADMIN</span>
+    </a>
+    <button type="button" class="sidebar-close-btn hide-on-desktop" id="sidebarCloseBtn" aria-label="Close sidebar">
+      <i data-lucide="x" class="lucide-icon-md"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav">
+    <!-- Section A: Overview -->
+    <div class="nav-section-title">Overview</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/dashboard" class="nav-link <%= activePage === 'dashboard' ? 'active' : '' %>">
+          <i data-lucide="layout-dashboard" class="lucide-icon-md"></i>
+          <span>Dashboard</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Section B: Website Management -->
+    <div class="nav-section-title">Website Management</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/services" class="nav-link <%= activePage === 'services' ? 'active' : '' %>">
+          <i data-lucide="briefcase" class="lucide-icon-md"></i>
+          <span>Services Catalogue</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/destinations" class="nav-link <%= activePage === 'destinations' ? 'active' : '' %>">
+          <i data-lucide="globe" class="lucide-icon-md"></i>
+          <span>Destinations & Markets</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/contact-information" class="nav-link <%= activePage === 'contact-info' ? 'active' : '' %>">
+          <i data-lucide="contact" class="lucide-icon-md"></i>
+          <span>Contact Information</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/pages" class="nav-link <%= activePage === 'pages' ? 'active' : '' %>">
+          <i data-lucide="file-text" class="lucide-icon-md"></i>
+          <span>Pages & CMS Content</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Section C: Communications -->
+    <div class="nav-section-title">Communications</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/enquiries" class="nav-link <%= activePage === 'enquiries' ? 'active' : '' %>">
+          <i data-lucide="inbox" class="lucide-icon-md"></i>
+          <span>Contact Enquiries</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Section D: Operational Workflows (Status Badges) -->
+    <div class="nav-section-title">Operations (Scope Status)</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/dashboard" class="nav-link disabled-nav" title="Operational Workflow">
+          <i data-lucide="file-check-2" class="lucide-icon-md"></i>
+          <span>Work Permit & Visa</span>
+          <span class="nav-tag tag-planned">Planned</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/dashboard" class="nav-link disabled-nav" title="Operational Workflow">
+          <i data-lucide="stethoscope" class="lucide-icon-md"></i>
+          <span>Medical Processing</span>
+          <span class="nav-tag tag-planned">Planned</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/dashboard" class="nav-link disabled-nav" title="Operational Workflow">
+          <i data-lucide="plane" class="lucide-icon-md"></i>
+          <span>BMET & Air Ticketing</span>
+          <span class="nav-tag tag-planned">Planned</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- Section E: System & Media -->
+    <div class="nav-section-title">System & Media</div>
+    <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/media" class="nav-link <%= activePage === 'media' ? 'active' : '' %>">
+          <i data-lucide="image" class="lucide-icon-md"></i>
+          <span>Media Library</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/users" class="nav-link <%= activePage === 'users' ? 'active' : '' %>">
+          <i data-lucide="users" class="lucide-icon-md"></i>
+          <span>Users & Roles</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="/admin/settings" class="nav-link <%= activePage === 'settings' ? 'active' : '' %>">
+          <i data-lucide="settings" class="lucide-icon-md"></i>
+          <span>Site Settings</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div style="font-weight: 700; color: #FFFFFF;">Engineer Overseas v1.0</div>
+    <div style="font-size: 11px; color: #B9CAE0;">Modular Monolith &bull; PostgreSQL</div>
+  </div>
+</aside>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>

@@ -1,0 +1,105 @@
+<header class="eo-site-header">
+  <div class="figma-header">
+    <a href="/" class="navbar-brand" aria-label="Engineer Overseas Home">
+      <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" class="figma-logo-img">
+    </a>
+
+    <nav class="eo-desktop-nav" aria-label="Primary navigation">
+      <ul class="figma-primary-nav">
+        <li>
+          <a href="/" class="figma-nav-item <%= activeNav === 'home' ? 'active' : '' %>">
+            <span class="figma-nav-label">হোম</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/about" class="figma-nav-item <%= activeNav === 'about' ? 'active' : '' %>">
+            <span class="figma-nav-label">আমাদের সম্পর্কে</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/services" class="figma-nav-item <%= activeNav === 'services' ? 'active' : '' %>">
+            <span class="figma-nav-label">আমাদের সেবা</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/destinations" class="figma-nav-item <%= activeNav === 'destinations' ? 'active' : '' %>">
+            <span class="figma-nav-label">গন্তব্য দেশ</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/work-areas" class="figma-nav-item <%= activeNav === 'work-areas' ? 'active' : '' %>">
+            <span class="figma-nav-label">কাজের ক্ষেত্র</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/visa-success" class="figma-nav-item <%= activeNav === 'visa-success' ? 'active' : '' %>">
+            <span class="figma-nav-label">ভিসা সাফল্য</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/guide" class="figma-nav-item <%= activeNav === 'guide' ? 'active' : '' %>">
+            <span class="figma-nav-label">প্রস্তুতির গাইড</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="eo-header-actions">
+      <div class="figma-lang-wrapper">
+        <button type="button" class="figma-lang-btn" id="langDropdownBtn" aria-expanded="false" aria-haspopup="listbox" aria-label="Language selector">
+          <span class="figma-lang-current">বাংলা</span>
+          <i data-lucide="chevron-down" class="lucide-icon-sm"></i>
+        </button>
+        <div class="figma-lang-menu" id="langDropdownMenu" role="listbox">
+          <button type="button" class="figma-lang-option active" data-lang="bn" role="option" aria-selected="true">বাংলা</button>
+          <button type="button" class="figma-lang-option" data-lang="en" role="option" aria-selected="false">English</button>
+        </div>
+      </div>
+
+      <a href="/contact" class="figma-contact-btn eo-header-cta <%= activeNav === 'contact' ? 'active-state' : '' %>">
+        <span>যোগাযোগ করুন</span>
+        <i data-lucide="arrow-right" class="lucide-icon-sm"></i>
+      </a>
+
+      <button type="button" class="eo-mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <i data-lucide="menu" class="lucide-icon-lg"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Backdrop Overlay -->
+  <div class="eo-mobile-backdrop" id="mobileNavBackdrop"></div>
+
+  <!-- Mobile Off-Canvas Slide Drawer -->
+  <nav class="eo-mobile-drawer" id="mobileNavDrawer" aria-label="Mobile navigation">
+    <div class="eo-mobile-drawer-header">
+      <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" class="figma-logo-img">
+      <button type="button" class="eo-mobile-drawer-close" id="mobileDrawerCloseBtn" aria-label="Close menu">
+        <i data-lucide="x" class="lucide-icon-lg"></i>
+      </button>
+    </div>
+
+    <ul class="eo-mobile-nav-list">
+      <li><a href="/" class="eo-mobile-nav-link <%= activeNav === 'home' ? 'active' : '' %>"><i data-lucide="home" class="lucide-icon-sm"></i> <span>হোম</span></a></li>
+      <li><a href="/about" class="eo-mobile-nav-link <%= activeNav === 'about' ? 'active' : '' %>"><i data-lucide="info" class="lucide-icon-sm"></i> <span>আমাদের সম্পর্কে</span></a></li>
+      <li><a href="/services" class="eo-mobile-nav-link <%= activeNav === 'services' ? 'active' : '' %>"><i data-lucide="briefcase" class="lucide-icon-sm"></i> <span>আমাদের সেবা</span></a></li>
+      <li><a href="/destinations" class="eo-mobile-nav-link <%= activeNav === 'destinations' ? 'active' : '' %>"><i data-lucide="globe" class="lucide-icon-sm"></i> <span>গন্তব্য দেশ</span></a></li>
+      <li><a href="/work-areas" class="eo-mobile-nav-link <%= activeNav === 'work-areas' ? 'active' : '' %>"><i data-lucide="layers" class="lucide-icon-sm"></i> <span>কাজের ক্ষেত্র</span></a></li>
+      <li><a href="/visa-success" class="eo-mobile-nav-link <%= activeNav === 'visa-success' ? 'active' : '' %>"><i data-lucide="award" class="lucide-icon-sm"></i> <span>ভিসা সাফল্য</span></a></li>
+      <li><a href="/guide" class="eo-mobile-nav-link <%= activeNav === 'guide' ? 'active' : '' %>"><i data-lucide="book-open" class="lucide-icon-sm"></i> <span>প্রস্তুতির গাইড</span></a></li>
+      <li style="margin-top: 12px;">
+        <a href="/contact" class="figma-contact-btn eo-mobile-cta <%= activeNav === 'contact' ? 'active-state' : '' %>">
+          <span>যোগাযোগ করুন</span>
+          <i data-lucide="arrow-right" class="lucide-icon-sm"></i>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>

@@ -1,0 +1,189 @@
+<!-- Public Site Perspective Admin Dashboard -->
+<div class="page-header" style="margin-bottom: 24px;">
+  <div>
+    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 6px;">
+      <span style="width: 20px; height: 3px; background: #FD5F00; border-radius: 2px;"></span>
+      <span style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.12em; color: #013980; text-transform: uppercase;">ADMIN OVERVIEW</span>
+    </div>
+    <h1 class="page-title" style="font-family: 'Hind Siliguri', sans-serif; color: #012A68; font-size: 32px; font-weight: 700; margin: 0;">ড্যাশবোর্ড ও পাবলিক সাইট কন্ট্রোল</h1>
+    <p style="font-family: 'Hind Siliguri', sans-serif; color: #526177; font-size: 16px; margin-top: 4px; margin-bottom: 0;">
+      ইঞ্জিনিয়ার ওভারসিজ পাবলিক ওয়েবসাইটের লাইভ ডাটা, কন্টাক্ট ইনকোয়ারি ও সার্ভিসসমূহ নিয়ন্ত্রণ করুন।
+    </p>
+  </div>
+  <div class="page-actions" style="display: flex; gap: 10px; align-items: center;">
+    <a href="/services" target="_blank" class="btn-custom btn-outline" style="border-color: #013980; color: #013980; font-weight: 600;">
+      <i data-lucide="external-link" class="lucide-icon-sm"></i>
+      <span>ওয়েবসাইট লাইভ ভিউ</span>
+    </a>
+    <a href="/admin/services/new" class="btn-custom btn-primary" style="background: #FD5F00; border-color: #FD5F00; font-weight: 700;">
+      <i data-lucide="plus" class="lucide-icon-sm"></i>
+      <span>সার্ভিস যোগ করুন</span>
+    </a>
+  </div>
+</div>
+
+<!-- Public Site Perspective Overview Stat Cards Grid -->
+<div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 20px; margin-bottom: 28px;">
+  <!-- Inquiries Card -->
+  <div class="stat-card" style="background: #F2F6FC; border: 1px solid #DFE6F0; border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-between;">
+    <div class="stat-info">
+      <span class="stat-label" style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #013980;">TOTAL INQUIRIES</span>
+      <span class="stat-value" style="font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 700; color: #012A68;"><%= stats.totalEnquiries %></span>
+      <span class="stat-subtext" style="font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: #FD5F00; font-weight: 600;"><%= stats.newEnquiries %> টি নতুন বার্তা</span>
+    </div>
+    <div class="stat-icon-wrapper" style="width: 52px; height: 52px; border-radius: 14px; background: #012A68; color: #FFFFFF; display: flex; align-items: center; justify-content: center;">
+      <i data-lucide="inbox" class="lucide-icon-lg"></i>
+    </div>
+  </div>
+
+  <!-- Services Card -->
+  <div class="stat-card" style="background: #FFFFFF; border: 1px solid #DFE6F0; border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-between;">
+    <div class="stat-info">
+      <span class="stat-label" style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #013980;">PUBLISHED SERVICES</span>
+      <span class="stat-value" style="font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 700; color: #012A68;"><%= stats.publishedServices %></span>
+      <span class="stat-subtext" style="font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: #526177;">সচল কোম্পানি অফারিং</span>
+    </div>
+    <div class="stat-icon-wrapper" style="width: 52px; height: 52px; border-radius: 14px; background: #FFF0E3; color: #FD5F00; display: flex; align-items: center; justify-content: center;">
+      <i data-lucide="briefcase" class="lucide-icon-lg"></i>
+    </div>
+  </div>
+
+  <!-- Destinations Card -->
+  <div class="stat-card" style="background: #FFFAF6; border: 1px solid #DFE6F0; border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-between;">
+    <div class="stat-info">
+      <span class="stat-label" style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #8D4216;">DESTINATIONS</span>
+      <span class="stat-value" style="font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 700; color: #012A68;">9</span>
+      <span class="stat-subtext" style="font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: #8D4216;">অঞ্চলভিত্তিক কর্মবাজার</span>
+    </div>
+    <div class="stat-icon-wrapper" style="width: 52px; height: 52px; border-radius: 14px; background: #FFF3E9; color: #8D4216; display: flex; align-items: center; justify-content: center;">
+      <i data-lucide="globe" class="lucide-icon-lg"></i>
+    </div>
+  </div>
+
+  <!-- Work Sectors Card -->
+  <div class="stat-card" style="background: #FFFFFF; border: 1px solid #DFE6F0; border-radius: 16px; padding: 22px; display: flex; align-items: center; justify-content: space-between;">
+    <div class="stat-info">
+      <span class="stat-label" style="font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #013980;">WORK SECTORS</span>
+      <span class="stat-value" style="font-family: 'Inter', sans-serif; font-size: 36px; font-weight: 700; color: #012A68;">6</span>
+      <span class="stat-subtext" style="font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: #526177;">পাবলিক ইন্ডাস্ট্রি ফিল্ড</span>
+    </div>
+    <div class="stat-icon-wrapper" style="width: 52px; height: 52px; border-radius: 14px; background: #E6F4EA; color: #137333; display: flex; align-items: center; justify-content: center;">
+      <i data-lucide="layers" class="lucide-icon-lg"></i>
+    </div>
+  </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px;">
+  <!-- Recent Inquiries Table Widget -->
+  <div class="table-card" style="grid-column: span 2; background: #FFFFFF; border: 1px solid #DFE6F0; border-radius: 18px; box-shadow: 0 4px 16px rgba(1, 42, 104, 0.04);">
+    <div class="table-header-toolbar" style="padding: 18px 24px; border-bottom: 1px solid #DFE6F0; display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <div style="width: 32px; height: 32px; border-radius: 8px; background: #F2F6FC; color: #012A68; display: flex; align-items: center; justify-content: center;">
+          <i data-lucide="inbox" class="lucide-icon-sm"></i>
+        </div>
+        <h2 style="font-family: 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700; color: #012A68; margin: 0;">সর্বশেষ ইনকোয়ারি ও বার্তা</h2>
+      </div>
+      <a href="/admin/enquiries" style="font-family: 'Hind Siliguri', sans-serif; font-size: 15px; font-weight: 700; color: #013980; text-decoration: none;">
+        সব ইনকোয়ারি দেখুন &rarr;
+      </a>
+    </div>
+
+    <div class="table-responsive">
+      <table class="data-table" style="width: 100%;">
+        <thead>
+          <tr style="background: #F8FAFC;">
+            <th style="font-family: 'Hind Siliguri', sans-serif;">আবেদনকারীর নাম</th>
+            <th style="font-family: 'Hind Siliguri', sans-serif;">যোগাযোগ</th>
+            <th style="font-family: 'Hind Siliguri', sans-serif;">বিষয় / ক্যাটাগরি</th>
+            <th style="font-family: 'Hind Siliguri', sans-serif;">স্টেটাস</th>
+            <th style="font-family: 'Hind Siliguri', sans-serif;">তারিখ</th>
+            <th style="text-align: right; font-family: 'Hind Siliguri', sans-serif;">অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recentEnquiries && recentEnquiries.length > 0) { %>
+            <% recentEnquiries.slice(0, 5).forEach(item => { %>
+              <tr>
+                <td style="font-family: 'Hind Siliguri', sans-serif; font-weight: 700; color: #012A68;"><%= item.name %></td>
+                <td style="font-family: 'Inter', sans-serif; font-size: 14px;"><%= item.phone || item.email %></td>
+                <td>
+                  <span class="badge-custom badge-info" style="font-family: 'Hind Siliguri', sans-serif; font-size: 13px;"><%= item.serviceInterest %></span>
+                </td>
+                <td>
+                  <% if (item.status === 'New') { %>
+                    <span class="badge-custom badge-warning" style="background: #FFF0E3; color: #883600; font-weight: 700;">নতুন</span>
+                  <% } else if (item.status === 'In Progress') { %>
+                    <span class="badge-custom badge-info">চলমান</span>
+                  <% } else { %>
+                    <span class="badge-custom badge-success">সম্পন্ন</span>
+                  <% } %>
+                </td>
+                <td style="color: #526177; font-size: 13px; font-family: 'Inter', sans-serif;"><%= item.createdAt %></td>
+                <td style="text-align: right;">
+                  <a href="/admin/enquiries" class="btn-custom btn-outline" style="padding: 4px 10px; min-height: 30px; font-size: 13px; font-family: 'Hind Siliguri', sans-serif;">
+                    <i data-lucide="eye" class="lucide-icon-sm"></i> বিবরণ
+                  </a>
+                </td>
+              </tr>
+            <% }) %>
+          <% } else { %>
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 40px 20px; color: #526177;">
+                <i data-lucide="inbox" class="lucide-icon-lg" style="margin-bottom: 8px; opacity: 0.5;"></i>
+                <div style="font-family: 'Hind Siliguri', sans-serif; font-size: 16px;">কোনো ইনকোয়ারি পাওয়া যায়নি।</div>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Public Site Management & System Status Side Panel -->
+  <div style="display: flex; flex-direction: column; gap: 20px;">
+    <!-- Shortcuts Panel -->
+    <div class="card-custom" style="background: #FFFFFF; border: 1px solid #DFE6F0; border-radius: 18px; padding: 24px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 16px;">
+        <i data-lucide="zap" class="lucide-icon-sm" style="color: #FD5F00;"></i>
+        <h3 style="font-family: 'Hind Siliguri', sans-serif; font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">পাবলিক সাইট ম্যানেজমেন্ট</h3>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <a href="/admin/services" class="btn-custom btn-outline" style="justify-content: flex-start; gap: 10px; font-family: 'Hind Siliguri', sans-serif; font-size: 15px; font-weight: 600; color: #012A68; border-color: #DFE6F0;">
+          <i data-lucide="briefcase" class="lucide-icon-sm" style="color: #013980;"></i>
+          <span>আমাদের সেবা প্যানেল</span>
+        </a>
+        <a href="/admin/enquiries" class="btn-custom btn-outline" style="justify-content: flex-start; gap: 10px; font-family: 'Hind Siliguri', sans-serif; font-size: 15px; font-weight: 600; color: #012A68; border-color: #DFE6F0;">
+          <i data-lucide="inbox" class="lucide-icon-sm" style="color: #FD5F00;"></i>
+          <span>ইনকোয়ারি ও বার্তা প্যানেল</span>
+        </a>
+        <a href="/destinations" target="_blank" class="btn-custom btn-outline" style="justify-content: flex-start; gap: 10px; font-family: 'Hind Siliguri', sans-serif; font-size: 15px; font-weight: 600; color: #012A68; border-color: #DFE6F0;">
+          <i data-lucide="globe" class="lucide-icon-sm" style="color: #013980;"></i>
+          <span>গন্তব্য দেশ ও কর্মবাজার</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- System & Database Sync Banner -->
+    <div class="card-custom" style="background: #F2F6FC; border: 1px solid #DFE6F0; border-radius: 18px; padding: 24px;">
+      <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px;">
+        <i data-lucide="database" class="lucide-icon-sm" style="color: #013980;"></i>
+        <h3 style="font-family: 'Hind Siliguri', sans-serif; font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">ডাটাবেজ ও ব্র্যান্ড ইনফো</h3>
+      </div>
+      <div style="font-family: 'Hind Siliguri', sans-serif; font-size: 14px; color: #526177; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: flex-start; gap: 8px; border-left: 3px solid #137333; padding-left: 10px;">
+          <div>
+            <div style="font-weight: 700; color: #012A68;">PostgreSQL Database Sync</div>
+            <div style="font-size: 13px; color: #137333; font-family: 'Inter', sans-serif;">Hostnin PostgreSQL Pool Connected</div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: flex-start; gap: 8px; border-left: 3px solid #FD5F00; padding-left: 10px;">
+          <div>
+            <div style="font-weight: 700; color: #012A68;">অফিসিয়াল হটলাইন</div>
+            <div style="font-size: 13px; color: #012A68; font-family: 'Inter', sans-serif; font-weight: 600;">01410 414402 &bull; 01749 842483</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

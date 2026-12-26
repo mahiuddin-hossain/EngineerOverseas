@@ -1,0 +1,74 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Contact Enquiries</h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Review and manage incoming enquiries submitted by job seekers and clients.
+    </p>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-header-toolbar">
+    <div style="display: flex; gap: var(--space-xs); align-items: center; flex: 1; min-width: 260px;">
+      <input type="text" class="form-input" placeholder="Search by name, phone or email..." style="max-width: 320px; min-height: 36px;">
+      <select class="form-select" style="max-width: 160px; min-height: 36px;">
+        <option value="">All Statuses</option>
+        <option value="New">New</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+      </select>
+    </div>
+    <div style="font-size: var(--font-size-xs); color: var(--color-text-muted);">
+      Total Submissions: <strong><%= enquiries ? enquiries.length : 0 %></strong>
+    </div>
+  </div>
+
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Submitted By</th>
+          <th>Contact Number</th>
+          <th>Service / Subject</th>
+          <th>Status</th>
+          <th>Received Date</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (enquiries && enquiries.length > 0) { %>
+          <% enquiries.forEach(item => { %>
+            <tr>
+              <td style="font-weight: var(--font-weight-medium);"><%= item.name %></td>
+              <td><%= item.phone || item.email %></td>
+              <td><%= item.serviceInterest %></td>
+              <td>
+                <% if (item.status === 'New') { %>
+                  <span class="badge-custom badge-warning">New</span>
+                <% } else if (item.status === 'In Progress') { %>
+                  <span class="badge-custom badge-info">In Progress</span>
+                <% } else { %>
+                  <span class="badge-custom badge-success">Resolved</span>
+                <% } %>
+              </td>
+              <td style="color: var(--color-text-muted); font-size: var(--font-size-xs);"><%= item.createdAt %></td>
+              <td style="text-align: right;">
+                <a href="/admin/enquiries/<%= item.id %>" class="btn-custom btn-outline" style="padding: 2px 8px; min-height: 28px; font-size: var(--font-size-xs);">
+                  <i data-lucide="eye" class="lucide-icon-sm"></i> View Details
+                </a>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="6" style="text-align: center; padding: var(--space-xl); color: var(--color-text-muted);">
+              <i data-lucide="inbox" class="lucide-icon-xl" style="margin-bottom: var(--space-xs); opacity: 0.5;"></i>
+              <div style="font-size: var(--font-size-base); font-weight: var(--font-weight-medium); color: var(--color-text-main);">No Contact Submissions Received</div>
+              <p style="margin-top: var(--space-3xs); font-size: var(--font-size-xs);">When visitors submit contact forms on the website, they will appear here.</p>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

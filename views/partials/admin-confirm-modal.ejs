@@ -1,0 +1,16 @@
+<!-- Reusable Confirmation Dialog Modal -->
+<div id="adminConfirmModal" class="admin-modal-backdrop" style="display: none; position: fixed; inset: 0; background: rgba(1, 42, 104, 0.4); backdrop-filter: blur(3px); z-index: 2500; align-items: center; justify-content: center;">
+  <div class="admin-modal-card" style="background: #FFFFFF; border-radius: 16px; padding: 24px; max-width: 440px; width: 90%; box-shadow: 0 12px 32px rgba(1, 42, 104, 0.18); border: 1px solid #DFE6F0;">
+    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+      <div style="width: 40px; height: 40px; border-radius: 50%; background: #FCE8E6; color: #C5221F; display: flex; align-items: center; justify-content: center;">
+        <i data-lucide="alert-triangle" class="lucide-icon-md"></i>
+      </div>
+      <h3 id="modalConfirmTitle" style="font-family: 'Hind Siliguri', sans-serif; font-size: 20px; font-weight: 700; color: #012A68; margin: 0;">Are you sure?</h3>
+    </div>
+    <p id="modalConfirmBody" style="font-family: 'Hind Siliguri', sans-serif; font-size: 15px; color: #526177; margin: 0 0 20px 0;">This action cannot be undone.</p>
+    <div style="display: flex; justify-content: flex-end; gap: 10px;">
+      <button type="button" id="modalCancelBtn" class="btn-custom btn-outline" style="padding: 8px 18px;">Cancel</button>
+      <button type="button" id="modalConfirmBtn" class="btn-custom btn-primary" style="background: #C5221F; border-color: #C5221F; padding: 8px 18px;">Confirm Delete</button>
+    </div>
+  </div>
+</div>

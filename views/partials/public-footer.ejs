@@ -1,0 +1,96 @@
+<footer class="figma-footer-wrapper">
+  <!-- LET'S TALK Banner -->
+  <div class="figma-contact-banner">
+    <div>
+      <div class="figma-banner-label">LET'S TALK</div>
+      <h2 class="figma-banner-title">বিদেশে কাজ বা জনবল নিয়োগ নিয়ে কথা বলুন</h2>
+      <p class="figma-banner-subtext">আপনার প্রশ্ন, কাজের অভিজ্ঞতা বা নিয়োগের চাহিদা জানাতে ফোন করুন।</p>
+    </div>
+    <div class="figma-banner-action">
+      <a href="tel:<%= locals.contactInfo && contactInfo.primaryPhone ? contactInfo.primaryPhone.phone_number : '+8801516763320' %>" class="figma-banner-phone-btn">
+        <%= locals.contactInfo && contactInfo.primaryPhone ? contactInfo.primaryPhone.phone_number : '+880 1516-763320' %>
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Footer Links Grid -->
+  <div class="figma-footer-content">
+    <div>
+      <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" style="max-height: 48px; width: auto; object-fit: contain;">
+      <p style="font-family: 'Hind Siliguri'; font-size: 18px; color: #526177; margin-top: 14px; max-width: 320px;">
+        আন্তর্জাতিক কর্মসংস্থানে আপনার বিশ্বস্ত সহযোগী।
+      </p>
+
+      <!-- Dynamic Social Media Icons in Footer -->
+      <% if (locals.contactInfo && contactInfo.socials && contactInfo.socials.length > 0) { %>
+        <div style="display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap;">
+          <% contactInfo.socials.forEach(s => { %>
+            <a href="<%= s.profile_url %>" target="_blank" rel="noopener noreferrer" style="width: 36px; height: 36px; border-radius: 50%; background: #F2F6FC; color: #012A68; display: flex; align-items: center; justify-content: center; text-decoration: none; border: 1px solid #DFE6F0; transition: background 0.2s, color 0.2s;" title="<%= s.platform %>">
+              <i data-lucide="<%= s.icon_name || 'link' %>" class="lucide-icon-sm"></i>
+            </a>
+          <% }) %>
+        </div>
+      <% } %>
+    </div>
+
+    <div>
+      <div class="figma-footer-col-title">ওয়েবসাইট</div>
+      <ul class="figma-footer-links">
+        <li><a href="/about" class="figma-footer-link-item">আমাদের সম্পর্কে</a></li>
+        <li><a href="/work-areas" class="figma-footer-link-item">কাজের ক্ষেত্র</a></li>
+        <li><a href="/guide" class="figma-footer-link-item">নিয়োগের ধাপ</a></li>
+        <li><a href="/guide" class="figma-footer-link-item">প্রস্তুতির গাইড</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="figma-footer-col-title">কার জন্য</div>
+      <ul class="figma-footer-links">
+        <li><a href="/contact" class="figma-footer-link-item">কর্মপ্রার্থী</a></li>
+        <li><a href="/contact" class="figma-footer-link-item">আন্তর্জাতিক নিয়োগদাতা</a></li>
+        <li><a href="/contact" class="figma-footer-link-item">জনবল নিয়োগের আলোচনা</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <div class="figma-footer-col-title">যোগাযোগ</div>
+      <ul class="figma-footer-links">
+        <!-- Dynamic Phones -->
+        <% if (locals.contactInfo && contactInfo.phones && contactInfo.phones.length > 0) { %>
+          <% contactInfo.phones.forEach(p => { %>
+            <li class="figma-footer-link-item" style="font-family: 'Inter'; font-weight: 600;">
+              <a href="tel:<%= p.phone_number %>" style="color: inherit; text-decoration: none;"><%= p.phone_number %></a>
+            </li>
+          <% }) %>
+        <% } else { %>
+          <li class="figma-footer-link-item" style="font-family: 'Inter'; font-weight: 600;">+880 1516-763320</li>
+        <% } %>
+
+        <!-- Dynamic Emails -->
+        <% if (locals.contactInfo && contactInfo.emails && contactInfo.emails.length > 0) { %>
+          <% contactInfo.emails.forEach(e => { %>
+            <li class="figma-footer-link-item" style="font-family: 'Inter';">
+              <a href="mailto:<%= e.email_address %>" style="color: inherit; text-decoration: none;"><%= e.email_address %></a>
+            </li>
+          <% }) %>
+        <% } else { %>
+          <li class="figma-footer-link-item" style="font-family: 'Inter';">engineeroverseas.com</li>
+        <% } %>
+
+        <!-- Dynamic Office Location -->
+        <li class="figma-footer-link-item">
+          <%= locals.contactInfo && contactInfo.primaryOffice ? contactInfo.primaryOffice.city + ', ' + contactInfo.primaryOffice.country : 'বাংলাদেশ' %>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Divider -->
+  <div class="figma-footer-divider"></div>
+
+  <!-- Bottom Bar -->
+  <div class="figma-footer-bottom">
+    <div class="figma-footer-copy">&copy; ENGINEER OVERSEAS</div>
+    <div class="figma-footer-tag">INTERNATIONAL EMPLOYMENT & WORKFORCE SERVICES</div>
+  </div>
+</footer>

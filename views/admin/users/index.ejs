@@ -1,0 +1,43 @@
+<div class="page-header">
+  <div>
+    <h1 class="page-title">Users & Role Management</h1>
+    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
+      Manage administrative users and role-based access permissions.
+    </p>
+  </div>
+  <div class="page-actions">
+    <button class="btn-custom btn-primary" onclick="alert('Add user feature enabled');">
+      <i data-lucide="user-plus" class="lucide-icon-sm"></i>
+      <span>Add Admin User</span>
+    </button>
+  </div>
+</div>
+
+<div class="table-card">
+  <div class="table-responsive">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>User Name</th>
+          <th>Email Address</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Last Active</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (users && users.length > 0) { %>
+          <% users.forEach(u => { %>
+            <tr>
+              <td style="font-weight: bold; color: #012A68;"><%= u.name %></td>
+              <td style="font-family: 'Inter';"><%= u.email %></td>
+              <td><span class="badge-custom badge-info"><%= u.role %></span></td>
+              <td><span class="badge-custom badge-success"><%= u.status %></span></td>
+              <td style="color: #526177; font-size: 13px;"><%= u.lastLogin %></td>
+            </tr>
+          <% }) %>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

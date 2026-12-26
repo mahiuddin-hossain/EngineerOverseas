@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof pageTitle !== 'undefined' ? pageTitle + ' | Engineer Overseas Admin' : 'Engineer Overseas Admin' %></title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <link rel="stylesheet" href="/css/admin-responsive.css">
+</head>
+<body>
+  <div class="admin-wrapper">
+    <!-- Reusable Persistent & Responsive Sidebar -->
+    <%- include('../partials/admin-sidebar', { activePage: typeof activePage !== 'undefined' ? activePage : '' }) %>
+
+    <!-- Main Content Area -->
+    <div class="admin-main">
+      <!-- Reusable Top Header -->
+      <%- include('../partials/admin-header', { pageTitle: typeof pageTitle !== 'undefined' ? pageTitle : 'Admin Panel' }) %>
+
+      <!-- Flash Messages / System Alerts -->
+      <%- include('../partials/admin-flash-messages') %>
+
+      <!-- Dynamic Page Body -->
+      <main class="admin-content">
+        <%- body %>
+      </main>
+
+      <!-- Reusable Footer -->
+      <%- include('../partials/admin-footer') %>
+    </div>
+  </div>
+
+  <!-- Reusable Confirmation Modal -->
+  <%- include('../partials/admin-confirm-modal') %>
+
+  <!-- Scripts -->
+  <script src="/vendor/lucide/lucide.min.js"></script>
+  <script src="/js/app-icons.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
