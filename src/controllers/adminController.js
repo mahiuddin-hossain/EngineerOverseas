@@ -1,7 +1,16 @@
 // Engineer Overseas - Admin Controller Layer
 
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import * as serviceService from '../services/serviceService.js';
+import * as circularService from '../services/circularService.js';
+import * as applicationService from '../services/applicationService.js';
 import * as contactRepo from '../repositories/contactRepository.js';
+import { getSiteSettings, updateSiteSettings } from '../repositories/settingsRepository.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // Sample Stats
 const sampleStats = {
@@ -137,7 +146,11 @@ export const getNewServiceForm = (req, res) => {
 
 export const postCreateService = async (req, res) => {
   try {
-    await serviceService.createNewService(req.body);
+    const data = { ...req.body };
+    if (req.file) {
+      data.featured_image = '/uploads/services/' + req.file.filename;
+    }
+    await serviceService.createNewService(data);
     res.redirect('/admin/services');
   } catch (err) {
     console.error('Create service error:', err);
@@ -180,7 +193,11 @@ export const getEditServiceForm = async (req, res) => {
 export const postUpdateService = async (req, res) => {
   try {
     const { id } = req.params;
-    await serviceService.updateExistingService(id, req.body);
+    const data = { ...req.body };
+    if (req.file) {
+      data.featured_image = '/uploads/services/' + req.file.filename;
+    }
+    await serviceService.updateExistingService(id, data);
     res.redirect('/admin/services');
   } catch (err) {
     console.error('Update service error:', err);
@@ -285,6 +302,105 @@ export const postDeleteDestination = (req, res) => {
   const { id } = req.params;
   sampleDestinations = sampleDestinations.filter(d => d.id !== parseInt(id, 10));
   res.redirect('/admin/destinations');
+};
+
+// --- Job Circulars / Vacancies Management CRUD ---
+export const getCirculars = async (req, res) => {
+  const { search, status } = req.query;
+  const circulars = await circularService.listCirculars({ search, status });
+
+  res.render('admin/circulars/index', {
+    circulars: circulars,
+    selectedSearch: search || '',
+    selectedStatus: status || ''
+  }, (err, contentHtml) => {
+    if (err) {
+      console.error('Circulars render error:', err);
+      return res.status(500).send('Error rendering circulars view');
+    }
+    res.render('layouts/admin-layout', {
+      pageTitle: 'Job Circulars & Vacancies',
+      activePage: 'circulars',
+      body: contentHtml
+    });
+  });
+};
+
+export const getNewCircularForm = (req, res) => {
+  res.render('admin/circulars/form', {
+    isEdit: false,
+    circular: {}
+  }, (err, contentHtml) => {
+    if (err) {
+      console.error('Circular Form render error:', err);
+      return res.status(500).send('Error rendering circular form');
+    }
+    res.render('layouts/admin-layout', {
+      pageTitle: 'Add New Job Circular',
+      activePage: 'circulars',
+      body: contentHtml
+    });
+  });
+};
+
+export const postCreateCircular = async (req, res) => {
+  try {
+    const data = { ...req.body };
+    if (req.file) {
+      data.poster_image = '/uploads/circulars/' + req.file.filename;
+    }
+    await circularService.createNewCircular(data);
+    res.redirect('/admin/circulars');
+  } catch (err) {
+    console.error('Create circular error:', err);
+    res.status(400).send(err.message || 'Error creating job circular');
+  }
+};
+
+export const getEditCircularForm = async (req, res) => {
+  const { id } = req.params;
+  const circular = await circularService.getCircularDetails(id);
+
+  res.render('admin/circulars/form', {
+    isEdit: true,
+    circular: circular || {}
+  }, (err, contentHtml) => {
+    if (err) {
+      console.error('Circular Edit Form render error:', err);
+      return res.status(500).send('Error rendering circular edit form');
+    }
+    res.render('layouts/admin-layout', {
+      pageTitle: 'Edit Job Circular',
+      activePage: 'circulars',
+      body: contentHtml
+    });
+  });
+};
+
+export const postUpdateCircular = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const data = { ...req.body };
+    if (req.file) {
+      data.poster_image = '/uploads/circulars/' + req.file.filename;
+    }
+    await circularService.updateExistingCircular(id, data);
+    res.redirect('/admin/circulars');
+  } catch (err) {
+    console.error('Update circular error:', err);
+    res.status(400).send(err.message || 'Error updating circular');
+  }
+};
+
+export const postDeleteCircular = async (req, res) => {
+  try {
+    const { id } = req.params;
+    await circularService.removeCircular(id);
+    res.redirect('/admin/circulars');
+  } catch (err) {
+    console.error('Delete circular error:', err);
+    res.status(400).send(err.message || 'Error deleting circular');
+  }
 };
 
 // --- Contact Information Management Module Handlers ---
@@ -395,6 +511,41 @@ export const getEnquiries = (req, res) => {
   });
 };
 
+// --- Customer Service Applications Management ---
+export const getApplications = async (req, res) => {
+  const { status, search } = req.query;
+  const applications = await applicationService.listApplications({ status, search });
+
+  res.render('admin/applications/index', {
+    applications: applications,
+    selectedStatus: status || '',
+    selectedSearch: search || ''
+  }, (err, contentHtml) => {
+    if (err) {
+      console.error('Applications render error:', err);
+      return res.status(500).send('Error rendering applications view');
+    }
+    res.render('layouts/admin-layout', {
+      pageTitle: 'Customer Service Applications',
+      activePage: 'applications',
+      body: contentHtml
+    });
+  });
+};
+
+export const postUpdateApplicationStatus = async (req, res) => {
+  const { id } = req.params;
+  const { status } = req.body;
+  await applicationService.changeApplicationStatus(id, status);
+  res.redirect('/admin/applications');
+};
+
+export const postDeleteApplication = async (req, res) => {
+  const { id } = req.params;
+  await applicationService.removeApplication(id);
+  res.redirect('/admin/applications');
+};
+
 // --- Website Pages & CMS Management ---
 export const getPages = (req, res) => {
   const pages = [
@@ -425,13 +576,37 @@ export const getPages = (req, res) => {
 
 // --- Media Library ---
 export const getMedia = (req, res) => {
-  const mediaItems = [
-    { id: 1, name: 'Engineer_Overseas_Logo.png', url: '/assets/images/logo/Engineer_Overseas_Logo.png', size: '24 KB', type: 'image/png' },
-    { id: 2, name: 'default-service.svg', url: '/assets/images/services/default-service.svg', size: '1.2 KB', type: 'image/svg+xml' }
-  ];
+  const mediaDir = path.join(__dirname, '../../public/uploads/media');
+  let mediaItems = [];
+
+  if (fs.existsSync(mediaDir)) {
+    const files = fs.readdirSync(mediaDir);
+    mediaItems = files.map((file, idx) => {
+      const filePath = path.join(mediaDir, file);
+      const stats = fs.statSync(filePath);
+      const sizeKB = (stats.size / 1024).toFixed(1) + ' KB';
+      const ext = path.extname(file).toLowerCase();
+      return {
+        id: idx + 1,
+        name: file,
+        url: '/uploads/media/' + file,
+        size: sizeKB,
+        type: ext.replace('.', '').toUpperCase() || 'IMAGE'
+      };
+    });
+  }
+
+  // Include default logo and placeholders
+  if (mediaItems.length === 0) {
+    mediaItems = [
+      { id: 1, name: 'Engineer_Overseas_Logo.png', url: '/assets/images/logo/Engineer_Overseas_Logo.png', size: '24 KB', type: 'PNG' },
+      { id: 2, name: 'default-service.svg', url: '/assets/images/services/default-service.svg', size: '1.2 KB', type: 'SVG' }
+    ];
+  }
 
   res.render('admin/media/index', {
-    mediaItems: mediaItems
+    mediaItems: mediaItems,
+    flashSuccess: req.query.uploaded ? 'Image uploaded successfully.' : null
   }, (err, contentHtml) => {
     if (err) {
       console.error('Media render error:', err);
@@ -443,6 +618,24 @@ export const getMedia = (req, res) => {
       body: contentHtml
     });
   });
+};
+
+export const postUploadMedia = (req, res) => {
+  if (!req.file) {
+    return res.status(400).send('No file uploaded.');
+  }
+  res.redirect('/admin/media?uploaded=true');
+};
+
+export const postDeleteMedia = (req, res) => {
+  const { filename } = req.body;
+  if (filename) {
+    const targetPath = path.join(__dirname, '../../public/uploads/media', path.basename(filename));
+    if (fs.existsSync(targetPath)) {
+      fs.unlinkSync(targetPath);
+    }
+  }
+  res.redirect('/admin/media');
 };
 
 // --- Users & Roles ---
@@ -467,36 +660,36 @@ export const getUsers = (req, res) => {
   });
 };
 
-// --- Site Settings ---
-export const getSettings = (req, res) => {
-  const settings = {
-    siteName: 'Engineer Overseas',
-    websiteUrl: 'https://engineeroverseas.com',
-    banglaTagline: 'দক্ষতার সীমানা পেরিয়ে, বিশ্বজুড়ে সম্ভাবনার পথে।',
-    supportingMessage: 'আন্তর্জাতিক কর্মসংস্থানে আপনার বিশ্বস্ত সহযোগী।',
-    phone1: '01410 414402',
-    phone2: '01749 842483',
-    phone3: '+880 1516-763320',
-    email: 'info@engineeroverseas.com',
-    location: 'বাংলাদেশ'
-  };
+// --- Site Settings & Hero Media ---
+export const getSettings = async (req, res) => {
+  const settings = await getSiteSettings();
 
   res.render('admin/settings/index', {
     settings: settings,
-    flashSuccess: req.query.saved ? 'Site settings saved successfully.' : null
+    flashSuccess: req.query.saved ? 'Site settings and Hero background saved successfully.' : null
   }, (err, contentHtml) => {
     if (err) {
       console.error('Settings render error:', err);
       return res.status(500).send('Error rendering settings view');
     }
     res.render('layouts/admin-layout', {
-      pageTitle: 'Site Settings',
+      pageTitle: 'Site Settings & Hero Media',
       activePage: 'settings',
       body: contentHtml
     });
   });
 };
 
-export const postUpdateSettings = (req, res) => {
-  res.redirect('/admin/settings?saved=true');
+export const postUpdateSettings = async (req, res) => {
+  try {
+    const data = { ...req.body };
+    if (req.file) {
+      data.hero_bg_image = '/uploads/hero/' + req.file.filename;
+    }
+    await updateSiteSettings(data);
+    res.redirect('/admin/settings?saved=true');
+  } catch (err) {
+    console.error('Error updating settings:', err);
+    res.status(400).send('Error saving site settings');
+  }
 };

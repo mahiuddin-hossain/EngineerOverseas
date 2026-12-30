@@ -13,7 +13,7 @@
     </div>
   </div>
 
-  <!-- Main Footer Links Grid -->
+  <!-- Main Footer Links Grid (3 Columns: Brand, Website, Expanded Contact Info) -->
   <div class="figma-footer-content">
     <div>
       <img src="/assets/images/logo/Engineer_Overseas_Logo.png" alt="Engineer Overseas Logo" style="max-height: 48px; width: auto; object-fit: contain;">
@@ -44,44 +44,88 @@
     </div>
 
     <div>
-      <div class="figma-footer-col-title">কার জন্য</div>
-      <ul class="figma-footer-links">
-        <li><a href="/contact" class="figma-footer-link-item">কর্মপ্রার্থী</a></li>
-        <li><a href="/contact" class="figma-footer-link-item">আন্তর্জাতিক নিয়োগদাতা</a></li>
-        <li><a href="/contact" class="figma-footer-link-item">জনবল নিয়োগের আলোচনা</a></li>
-      </ul>
-    </div>
-
-    <div>
       <div class="figma-footer-col-title">যোগাযোগ</div>
-      <ul class="figma-footer-links">
-        <!-- Dynamic Phones -->
-        <% if (locals.contactInfo && contactInfo.phones && contactInfo.phones.length > 0) { %>
-          <% contactInfo.phones.forEach(p => { %>
-            <li class="figma-footer-link-item" style="font-family: 'Inter'; font-weight: 600;">
-              <a href="tel:<%= p.phone_number %>" style="color: inherit; text-decoration: none;"><%= p.phone_number %></a>
-            </li>
-          <% }) %>
-        <% } else { %>
-          <li class="figma-footer-link-item" style="font-family: 'Inter'; font-weight: 600;">+880 1516-763320</li>
-        <% } %>
+      <div style="display: flex; flex-direction: column; gap: 12px;">
 
-        <!-- Dynamic Emails -->
-        <% if (locals.contactInfo && contactInfo.emails && contactInfo.emails.length > 0) { %>
-          <% contactInfo.emails.forEach(e => { %>
-            <li class="figma-footer-link-item" style="font-family: 'Inter';">
-              <a href="mailto:<%= e.email_address %>" style="color: inherit; text-decoration: none;"><%= e.email_address %></a>
-            </li>
-          <% }) %>
-        <% } else { %>
-          <li class="figma-footer-link-item" style="font-family: 'Inter';">engineeroverseas.com</li>
-        <% } %>
+        <!-- Dynamic Phone Numbers (2 Lines Layout) -->
+        <div>
+          <% if (locals.contactInfo && contactInfo.phones && contactInfo.phones.length > 0) { %>
+            <div style="display: flex; flex-direction: column; gap: 4px; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16px; color: #012A68; line-height: 24px;">
+              <% const phones = contactInfo.phones; %>
+              <% if (phones.length >= 2) { %>
+                <div style="display: flex; flex-wrap: wrap; gap: 16px;">
+                  <a href="tel:<%= phones[0].phone_number %>" style="color: inherit; text-decoration: none;"><%= phones[0].phone_number %></a>
+                  <a href="tel:<%= phones[1].phone_number %>" style="color: inherit; text-decoration: none;"><%= phones[1].phone_number %></a>
+                </div>
+                <% if (phones.length > 2) { %>
+                  <div style="margin-top: 2px;">
+                    <% phones.slice(2).forEach(p => { %>
+                      <a href="tel:<%= p.phone_number %>" style="color: inherit; text-decoration: none; display: inline-block; margin-right: 12px;"><%= p.phone_number %></a>
+                    <% }) %>
+                  </div>
+                <% } %>
+              <% } else { %>
+                <% phones.forEach(p => { %>
+                  <div><a href="tel:<%= p.phone_number %>" style="color: inherit; text-decoration: none;"><%= p.phone_number %></a></div>
+                <% }) %>
+              <% } %>
+            </div>
+          <% } else { %>
+            <div style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 16px; color: #012A68; line-height: 24px;">
+              <div><a href="tel:01410414402" style="color: inherit; text-decoration: none;">01410 414402</a> &nbsp;&bull;&nbsp; <a href="tel:01749842483" style="color: inherit; text-decoration: none;">01749 842483</a></div>
+              <div style="margin-top: 2px;"><a href="tel:+8801516763320" style="color: inherit; text-decoration: none;">+880 1516-763320</a></div>
+            </div>
+          <% } %>
+        </div>
 
-        <!-- Dynamic Office Location -->
-        <li class="figma-footer-link-item">
-          <%= locals.contactInfo && contactInfo.primaryOffice ? contactInfo.primaryOffice.city + ', ' + contactInfo.primaryOffice.country : 'বাংলাদেশ' %>
-        </li>
-      </ul>
+        <!-- Dynamic Emails (Separate Lines) -->
+        <div style="display: flex; flex-direction: column; gap: 4px;">
+          <% if (locals.contactInfo && contactInfo.emails && contactInfo.emails.length > 0) { %>
+            <% contactInfo.emails.forEach(e => { %>
+              <div style="font-family: 'Inter', sans-serif; font-size: 15px; color: #526177;">
+                <a href="mailto:<%= e.email_address %>" style="color: inherit; text-decoration: none;"><%= e.email_address %></a>
+              </div>
+            <% }) %>
+          <% } else { %>
+            <div style="font-family: 'Inter', sans-serif; font-size: 15px; color: #526177;">
+              <a href="mailto:info@engineeroverseas.com" style="color: inherit; text-decoration: none;">info@engineeroverseas.com</a>
+            </div>
+          <% } %>
+        </div>
+
+        <!-- Dynamic Office Address & Clickable Google Maps Integration -->
+        <div style="margin-top: 4px;">
+          <% if (locals.contactInfo && contactInfo.offices && contactInfo.offices.length > 0) { %>
+            <% contactInfo.offices.forEach(o => { %>
+              <% const mapUrl = o.google_maps_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((o.office_name ? o.office_name + ' ' : '') + o.address + ' ' + (o.city || 'Dhaka'))); %>
+              <a href="<%= mapUrl %>" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: flex-start; gap: 8px; text-decoration: none; color: #526177; font-family: 'Hind Siliguri', 'Inter', sans-serif; font-size: 15px; line-height: 22px; transition: color 0.2s;" title="<%= o.office_name %> - Google Maps-এ অবস্থান দেখুন">
+                <i data-lucide="map-pin" class="lucide-icon-sm" style="color: #FD5F00; flex-shrink: 0; margin-top: 3px;"></i>
+                <div>
+                  <span style="font-weight: 700; color: #012A68;"><%= o.office_name %>:</span> <%= o.address %>, <%= o.city %>
+                  <span style="color: #FD5F00; font-size: 13px; font-weight: 600; text-decoration: underline; margin-left: 4px; white-space: nowrap;">[ম্যাপে দেখুন ↗]</span>
+                </div>
+              </a>
+            <% }) %>
+          <% } else if (locals.contactInfo && contactInfo.primaryOffice) { %>
+            <% const pOffice = contactInfo.primaryOffice; %>
+            <% const mapUrl = pOffice.google_maps_url || ('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((pOffice.office_name ? pOffice.office_name + ' ' : '') + pOffice.address + ' ' + (pOffice.city || 'Dhaka'))); %>
+            <a href="<%= mapUrl %>" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: flex-start; gap: 8px; text-decoration: none; color: #526177; font-family: 'Hind Siliguri', 'Inter', sans-serif; font-size: 15px; line-height: 22px;" title="Google Maps-এ অবস্থান দেখুন">
+              <i data-lucide="map-pin" class="lucide-icon-sm" style="color: #FD5F00; flex-shrink: 0; margin-top: 3px;"></i>
+              <div>
+                <span style="font-weight: 700; color: #012A68;"><%= pOffice.office_name || 'Head Office' %>:</span> <%= pOffice.address %>, <%= pOffice.city %>
+                <span style="color: #FD5F00; font-size: 13px; font-weight: 600; text-decoration: underline; margin-left: 4px; white-space: nowrap;">[ম্যাপে দেখুন ↗]</span>
+              </div>
+            </a>
+          <% } else { %>
+            <a href="https://www.google.com/maps/search/?api=1&query=Dhaka+Bangladesh" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; gap: 6px; text-decoration: none; color: #526177; font-family: 'Hind Siliguri', sans-serif; font-size: 15px;">
+              <i data-lucide="map-pin" class="lucide-icon-sm" style="color: #FD5F00;"></i>
+              <span>বাংলাদেশ</span>
+              <span style="color: #FD5F00; font-size: 13px; font-weight: 600; text-decoration: underline;">[ম্যাপে দেখুন ↗]</span>
+            </a>
+          <% } %>
+        </div>
+
+      </div>
     </div>
   </div>
 

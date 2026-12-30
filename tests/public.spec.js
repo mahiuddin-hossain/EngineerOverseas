@@ -21,7 +21,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -49,15 +49,17 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
     await page.fill('#message', 'আমি সৌদি আরবে ইলেকট্রিশিয়ান পদের কাজের বিস্তারিত জানতে চাই।');
     await page.click('button[type="submit"]');
 
-    // Wait for submission response layout to settle
-    await page.waitForTimeout(300);
+    // Wait for the submission response to fully load (stylesheets + images)
+    // before measuring layout, so transient pre-style states are not measured
+    await page.waitForLoadState('load');
+    await page.waitForTimeout(150);
 
     // Verify success banner
     await expect(page.locator('.figma-alert-success')).toBeVisible();
 
-    // Horizontal overflow check (50px threshold accounts for scrollbar & layout settle)
+    // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -80,7 +82,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -103,7 +105,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -125,7 +127,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -147,7 +149,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);
@@ -169,7 +171,7 @@ test.describe('Public Pages (Figma Design Exact Audit)', () => {
 
     // Horizontal overflow check
     const hasHorizontalOverflow = await page.evaluate(() => {
-      return (document.documentElement.scrollWidth - window.innerWidth) > 50;
+      return window.scrollX > 0 || (document.documentElement.scrollWidth - document.documentElement.clientWidth) > 20;
     });
     expect(hasHorizontalOverflow).toBe(false);
     expect(consoleErrors).toEqual([]);

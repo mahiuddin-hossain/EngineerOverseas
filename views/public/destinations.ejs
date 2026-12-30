@@ -9,7 +9,7 @@
   </div>
 </section>
 
-<!-- Regional Directory Section ("অঞ্চলভিত্তিক গন্তব্য") -->
+<!-- Regional Directory Section using Shared Destination Card Component -->
 <section class="figma-destinations-section">
   <div style="display: flex; flex-direction: column; gap: 6px;">
     <div class="figma-section-label-en">REGIONAL DIRECTORY</div>
@@ -18,95 +18,11 @@
   </div>
 
   <div class="figma-destinations-grid">
-    <!-- Card 1: Middle East -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="মধ্যপ্রাচ্য" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">01 / MIDDLE EAST</span>
-      <h3 class="figma-dest-title">মধ্যপ্রাচ্য</h3>
-      <p class="figma-dest-desc">চুক্তির মেয়াদ, বেতন, আবাসন ও কাজের শর্ত যাচাই করুন।</p>
-      <p class="figma-dest-countries-label">সৌদি আরব · কাতার · সংযুক্ত আরব আমিরাত</p>
-    </article>
-
-    <!-- Card 2: Asia -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="পূর্ব ও দক্ষিণ-পূর্ব এশিয়া" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">02 / ASIA</span>
-      <h3 class="figma-dest-title">পূর্ব ও দক্ষিণ-পূর্ব এশিয়া</h3>
-      <p class="figma-dest-desc">ভাষা, কাজের শর্ত ও ওয়ার্ক পারমিটের নিয়ম দেখুন।</p>
-      <p class="figma-dest-countries-label">মালয়েশিয়া · সিঙ্গাপুর · দক্ষিণ কোরিয়া</p>
-    </article>
-
-    <!-- Card 3: Europe -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="ইউরোপ" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">03 / EUROPE</span>
-      <h3 class="figma-dest-title">ইউরোপ</h3>
-      <p class="figma-dest-desc">পদের যোগ্যতা ও কাজের অনুমতির নিয়ম যাচাই করুন।</p>
-      <p class="figma-dest-countries-label">জার্মানি · পোল্যান্ড · রোমানিয়া</p>
-    </article>
-
-    <!-- Card 4: South Asia -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="দক্ষিণ এশিয়া" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">04 / SOUTH ASIA</span>
-      <h3 class="figma-dest-title">দক্ষিণ এশিয়া</h3>
-      <p class="figma-dest-desc">পদের যোগ্যতা ও নিয়োগদাতার তথ্য যাচাই করুন।</p>
-      <p class="figma-dest-countries-label">ভারত · মালদ্বীপ · শ্রীলঙ্কা</p>
-    </article>
-
-    <!-- Card 5: Central Asia -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="মধ্য এশিয়া" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">05 / CENTRAL ASIA</span>
-      <h3 class="figma-dest-title">মধ্য এশিয়া</h3>
-      <p class="figma-dest-desc">কাজের অনুমতি ও থাকার শর্ত জেনে নিন।</p>
-      <p class="figma-dest-countries-label">কা কাজাখস্তান · উজবেকিস্তান · কিরগিজস্তান</p>
-    </article>
-
-    <!-- Card 6: North America -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="উত্তর আমেরিকা" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">06 / NORTH AMERICA</span>
-      <h3 class="figma-dest-title">উত্তর আমেরিকা</h3>
-      <p class="figma-dest-desc">কাজের অনুমতি ও পেশাগত সনদের শর্ত দেখুন।</p>
-      <p class="figma-dest-countries-label">কানাদা · যুক্তরাষ্ট্র · মেক্সিকো</p>
-    </article>
-
-    <!-- Card 7: Oceania -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="ওশেনিয়া" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">07 / OCEANIA</span>
-      <h3 class="figma-dest-title">ওশেনিয়া</h3>
-      <p class="figma-dest-desc">পদের জন্য প্রয়োজনীয় দক্ষতা ও ভিসার শর্ত দেখুন।</p>
-      <p class="figma-dest-countries-label">অস্ট্রেলিয়া · নিউজিল্যান্ড · ফিজি</p>
-    </article>
-
-    <!-- Card 8: Africa -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="আফ্রিকা" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">08 / AFRICA</span>
-      <h3 class="figma-dest-title">আফ্রিকা</h3>
-      <p class="figma-dest-desc">নিয়োগদাতার পরিচয় ও চুক্তির শর্ত যাচাই করুন।</p>
-      <p class="figma-dest-countries-label">দক্ষিণ আফ্রিকা · কেনিয়া · মরক্কো</p>
-    </article>
-
-    <!-- Card 9: South America -->
-    <article class="figma-destination-card">
-      <img src="/assets/images/services/default-service.svg" alt="দক্ষিণ আমেরিকা" class="figma-dest-photo">
-      <div class="figma-dest-fade"></div>
-      <span class="figma-dest-code">09 / SOUTH AMERICA</span>
-      <h3 class="figma-dest-title">দক্ষিণ আমেরিকা</h3>
-      <p class="figma-dest-desc">ভাষার শর্ত ও কাজের অনুমতির নিয়ম জেনে নিন।</p>
-      <p class="figma-dest-countries-label">ব্রাজিল · চিলি · আর্জেন্টিনা</p>
-    </article>
+    <% if (locals.destinations && destinations.length > 0) { %>
+      <% destinations.forEach(destination => { %>
+        <%- include('../partials/cards/destination-card', { item: destination }) %>
+      <% }) %>
+    <% } %>
   </div>
 </section>
 
@@ -118,21 +34,18 @@
   </div>
 
   <div class="figma-share-cards-grid">
-    <!-- Card 1 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">01 / EMPLOYER</span>
       <h3 class="figma-share-card-title">নিয়োগদাতার পরিচয়</h3>
       <p class="figma-share-card-desc">প্রতিষ্ঠান ও নিয়োগ বিজ্ঞপ্তির সত্যতা যাচাই করুন।</p>
     </div>
 
-    <!-- Card 2 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">02 / CONTRACT</span>
       <h3 class="figma-share-card-title">লিখিত চুক্তি ও খরচ</h3>
       <p class="figma-share-card-desc">বেতন, কাজের সময়, আবাসন, ভাতা ও খরচ লিখিতভাবে দেখে নিন।</p>
     </div>
 
-    <!-- Card 3 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">03 / PERMIT</span>
       <h3 class="figma-share-card-title">ওয়ার্ক পারমিট ও ভিসা</h3>

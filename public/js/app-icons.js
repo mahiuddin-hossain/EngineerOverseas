@@ -42,6 +42,11 @@
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     backdrop.addEventListener('click', closeDrawer);
 
+    // Close drawer when any nav link inside is clicked
+    drawer.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeDrawer);
+    });
+
     // Close drawer when pressing Escape key
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('active')) {

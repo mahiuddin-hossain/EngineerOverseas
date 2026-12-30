@@ -7,44 +7,44 @@
     <nav class="eo-desktop-nav" aria-label="Primary navigation">
       <ul class="figma-primary-nav">
         <li>
-          <a href="/" class="figma-nav-item <%= activeNav === 'home' ? 'active' : '' %>">
+          <a href="/#home" data-section-target="home" class="figma-nav-item <%= activeNav === 'home' ? 'active' : '' %>">
             <span class="figma-nav-label">হোম</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a href="/about" class="figma-nav-item <%= activeNav === 'about' ? 'active' : '' %>">
+          <a href="/#about" data-section-target="about" class="figma-nav-item <%= activeNav === 'about' ? 'active' : '' %>">
             <span class="figma-nav-label">আমাদের সম্পর্কে</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a href="/services" class="figma-nav-item <%= activeNav === 'services' ? 'active' : '' %>">
+          <a href="/#services" data-section-target="services" class="figma-nav-item <%= activeNav === 'services' ? 'active' : '' %>">
             <span class="figma-nav-label">আমাদের সেবা</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a href="/destinations" class="figma-nav-item <%= activeNav === 'destinations' ? 'active' : '' %>">
-            <span class="figma-nav-label">গন্তব্য দেশ</span>
-            <span class="figma-nav-underline" aria-hidden="true"></span>
-          </a>
-        </li>
-        <li>
-          <a href="/work-areas" class="figma-nav-item <%= activeNav === 'work-areas' ? 'active' : '' %>">
+          <a href="/#jobs" data-section-target="jobs" class="figma-nav-item <%= activeNav === 'work-areas' || activeNav === 'jobs' ? 'active' : '' %>">
             <span class="figma-nav-label">কাজের ক্ষেত্র</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a href="/visa-success" class="figma-nav-item <%= activeNav === 'visa-success' ? 'active' : '' %>">
-            <span class="figma-nav-label">ভিসা সাফল্য</span>
+          <a href="/#destinations" data-section-target="destinations" class="figma-nav-item <%= activeNav === 'destinations' ? 'active' : '' %>">
+            <span class="figma-nav-label">গন্তব্য দেশ</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
         <li>
-          <a href="/guide" class="figma-nav-item <%= activeNav === 'guide' ? 'active' : '' %>">
+          <a href="/#preparation-guide" data-section-target="preparation-guide" class="figma-nav-item <%= activeNav === 'guide' || activeNav === 'preparation-guide' ? 'active' : '' %>">
             <span class="figma-nav-label">প্রস্তুতির গাইড</span>
+            <span class="figma-nav-underline" aria-hidden="true"></span>
+          </a>
+        </li>
+        <li>
+          <a href="/#success-stories" data-section-target="success-stories" class="figma-nav-item <%= activeNav === 'visa-success' || activeNav === 'success-stories' ? 'active' : '' %>">
+            <span class="figma-nav-label">ভিসা সাফল্য</span>
             <span class="figma-nav-underline" aria-hidden="true"></span>
           </a>
         </li>
@@ -87,13 +87,13 @@
     </div>
 
     <ul class="eo-mobile-nav-list">
-      <li><a href="/" class="eo-mobile-nav-link <%= activeNav === 'home' ? 'active' : '' %>"><i data-lucide="home" class="lucide-icon-sm"></i> <span>হোম</span></a></li>
-      <li><a href="/about" class="eo-mobile-nav-link <%= activeNav === 'about' ? 'active' : '' %>"><i data-lucide="info" class="lucide-icon-sm"></i> <span>আমাদের সম্পর্কে</span></a></li>
-      <li><a href="/services" class="eo-mobile-nav-link <%= activeNav === 'services' ? 'active' : '' %>"><i data-lucide="briefcase" class="lucide-icon-sm"></i> <span>আমাদের সেবা</span></a></li>
-      <li><a href="/destinations" class="eo-mobile-nav-link <%= activeNav === 'destinations' ? 'active' : '' %>"><i data-lucide="globe" class="lucide-icon-sm"></i> <span>গন্তব্য দেশ</span></a></li>
-      <li><a href="/work-areas" class="eo-mobile-nav-link <%= activeNav === 'work-areas' ? 'active' : '' %>"><i data-lucide="layers" class="lucide-icon-sm"></i> <span>কাজের ক্ষেত্র</span></a></li>
-      <li><a href="/visa-success" class="eo-mobile-nav-link <%= activeNav === 'visa-success' ? 'active' : '' %>"><i data-lucide="award" class="lucide-icon-sm"></i> <span>ভিসা সাফল্য</span></a></li>
-      <li><a href="/guide" class="eo-mobile-nav-link <%= activeNav === 'guide' ? 'active' : '' %>"><i data-lucide="book-open" class="lucide-icon-sm"></i> <span>প্রস্তুতির গাইড</span></a></li>
+      <li><a href="/#home" data-section-target="home" class="eo-mobile-nav-link <%= activeNav === 'home' ? 'active' : '' %>"><i data-lucide="home" class="lucide-icon-sm"></i> <span>হোম</span></a></li>
+      <li><a href="/#about" data-section-target="about" class="eo-mobile-nav-link <%= activeNav === 'about' ? 'active' : '' %>"><i data-lucide="info" class="lucide-icon-sm"></i> <span>আমাদের সম্পর্কে</span></a></li>
+      <li><a href="/#services" data-section-target="services" class="eo-mobile-nav-link <%= activeNav === 'services' ? 'active' : '' %>"><i data-lucide="briefcase" class="lucide-icon-sm"></i> <span>আমাদের সেবা</span></a></li>
+      <li><a href="/#jobs" data-section-target="jobs" class="eo-mobile-nav-link <%= activeNav === 'work-areas' || activeNav === 'jobs' ? 'active' : '' %>"><i data-lucide="layers" class="lucide-icon-sm"></i> <span>কাজের ক্ষেত্র</span></a></li>
+      <li><a href="/#destinations" data-section-target="destinations" class="eo-mobile-nav-link <%= activeNav === 'destinations' ? 'active' : '' %>"><i data-lucide="globe" class="lucide-icon-sm"></i> <span>গন্তব্য দেশ</span></a></li>
+      <li><a href="/#preparation-guide" data-section-target="preparation-guide" class="eo-mobile-nav-link <%= activeNav === 'guide' || activeNav === 'preparation-guide' ? 'active' : '' %>"><i data-lucide="book-open" class="lucide-icon-sm"></i> <span>প্রস্তুতির গাইড</span></a></li>
+      <li><a href="/#success-stories" data-section-target="success-stories" class="eo-mobile-nav-link <%= activeNav === 'visa-success' || activeNav === 'success-stories' ? 'active' : '' %>"><i data-lucide="award" class="lucide-icon-sm"></i> <span>ভিসা সাফল্য</span></a></li>
       <li style="margin-top: 12px;">
         <a href="/contact" class="figma-contact-btn eo-mobile-cta <%= activeNav === 'contact' ? 'active-state' : '' %>">
           <span>যোগাযোগ করুন</span>

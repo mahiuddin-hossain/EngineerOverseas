@@ -9,35 +9,12 @@
   </div>
 </section>
 
-<!-- Dynamic Service Directory Grid Section -->
+<!-- Dynamic Service Directory Grid Section using Shared Card Component -->
 <section class="figma-service-directory">
   <div class="figma-services-grid">
     <% if (services && services.length > 0) { %>
       <% services.forEach(service => { %>
-        <article class="figma-service-card">
-          <img src="<%= service.featured_image && service.featured_image.length > 5 ? service.featured_image : '/assets/images/services/default-service.svg' %>" alt="<%= service.title %>" class="figma-service-photo" onerror="this.src='/assets/images/services/default-service.svg';">
-          <div class="figma-service-details">
-            <h2 class="figma-service-card-title"><%= service.title %></h2>
-            <% if (service.short_description) { %>
-              <p style="font-family: 'Hind Siliguri', sans-serif; font-size: 15px; color: #526177; margin: 0 0 10px 0;"><%= service.short_description %></p>
-            <% } %>
-            <ul class="figma-included-services">
-              <% if (Array.isArray(service.features) && service.features.length > 0) { %>
-                <% service.features.forEach(feature => { %>
-                  <li class="figma-service-item">
-                    <div class="figma-list-marker"></div>
-                    <span class="figma-service-text"><%= feature %></span>
-                  </li>
-                <% }) %>
-              <% } else { %>
-                <li class="figma-service-item">
-                  <div class="figma-list-marker"></div>
-                  <span class="figma-service-text"><%= service.title %></span>
-                </li>
-              <% } %>
-            </ul>
-          </div>
-        </article>
+        <%- include('../partials/cards/service-card', { item: service }) %>
       <% }) %>
     <% } else { %>
       <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: #526177;">

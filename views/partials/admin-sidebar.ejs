@@ -37,6 +37,12 @@
         </a>
       </li>
       <li class="nav-item">
+        <a href="/admin/circulars" class="nav-link <%= activePage === 'circulars' ? 'active' : '' %>">
+          <i data-lucide="award" class="lucide-icon-md"></i>
+          <span>Features Circulars</span>
+        </a>
+      </li>
+      <li class="nav-item">
         <a href="/admin/contact-information" class="nav-link <%= activePage === 'contact-info' ? 'active' : '' %>">
           <i data-lucide="contact" class="lucide-icon-md"></i>
           <span>Contact Information</span>
@@ -51,8 +57,14 @@
     </ul>
 
     <!-- Section C: Communications -->
-    <div class="nav-section-title">Communications</div>
+    <div class="nav-section-title">Communications & Applications</div>
     <ul class="nav-list">
+      <li class="nav-item">
+        <a href="/admin/applications" class="nav-link <%= activePage === 'applications' ? 'active' : '' %>">
+          <i data-lucide="file-check-2" class="lucide-icon-md"></i>
+          <span>Customer Applications</span>
+        </a>
+      </li>
       <li class="nav-item">
         <a href="/admin/enquiries" class="nav-link <%= activePage === 'enquiries' ? 'active' : '' %>">
           <i data-lucide="inbox" class="lucide-icon-md"></i>

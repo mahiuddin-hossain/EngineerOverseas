@@ -1,32 +1,88 @@
-<div class="page-header">
+<div class="page-header" style="margin-bottom: 24px;">
   <div>
-    <h1 class="page-title">Media Library</h1>
-    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
-      Browse, upload, and manage approved website images and documents.
+    <h1 class="page-title">Media Library & File Manager</h1>
+    <p style="color: #526177; font-size: 15px; margin-top: 4px; margin-bottom: 0;">
+      Upload, manage, and copy image links for services, circular posters, and branding assets.
     </p>
-  </div>
-  <div class="page-actions">
-    <button class="btn-custom btn-primary" onclick="alert('File uploader dialog active');">
-      <i data-lucide="upload" class="lucide-icon-sm"></i>
-      <span>Upload Image</span>
-    </button>
   </div>
 </div>
 
-<div class="table-card" style="padding: 24px;">
-  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px;">
+<% if (locals.flashSuccess) { %>
+  <div class="figma-alert-success" style="margin-bottom: 20px; background: #E6F4EA; border: 1px solid #B7E1CD; color: #137333; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+    <i data-lucide="check-circle" class="lucide-icon-md"></i>
+    <span><%= flashSuccess %></span>
+  </div>
+<% } %>
+
+<!-- Upload Box Card -->
+<div class="table-card" style="padding: 24px; background: #FFFFFF; margin-bottom: 28px; border: 2px dashed #CBD5E1; border-radius: 12px;">
+  <form action="/admin/media/upload" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center;">
+    <div style="width: 54px; height: 54px; border-radius: 50%; background: #EBF3FE; color: #012A68; display: flex; align-items: center; justify-content: center;">
+      <i data-lucide="upload-cloud" class="lucide-icon-lg"></i>
+    </div>
+    <div>
+      <h3 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">Upload New Image</h3>
+      <p style="font-size: 14px; color: #526177; margin-top: 4px; margin-bottom: 0;">Supported formats: JPG, PNG, WEBP, SVG, GIF (Max size: 5MB)</p>
+    </div>
+    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center;">
+      <input type="file" name="media_file" accept="image/*" class="form-input-custom" style="max-width: 300px;" required>
+      <button type="submit" class="btn-custom btn-primary" style="background: #012A68; border-color: #012A68;">
+        <i data-lucide="upload" class="lucide-icon-sm"></i> Upload to Server
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Media Gallery Grid -->
+<div class="table-card" style="padding: 24px; background: #FFFFFF;">
+  <div style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">Uploaded Assets (<%= mediaItems ? mediaItems.length : 0 %>)</h2>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 20px;">
     <% if (mediaItems && mediaItems.length > 0) { %>
       <% mediaItems.forEach(item => { %>
-        <div style="border: 1px solid #DFE6F0; border-radius: 12px; overflow: hidden; background: #FFFFFF;">
-          <div style="height: 140px; background: #F8FAFC; display: flex; align-items: center; justify-content: center; overflow: hidden;">
-            <img src="<%= item.url %>" alt="<%= item.name %>" style="max-height: 100%; max-width: 100%; object-fit: contain;">
+        <div style="border: 1px solid #DFE6F0; border-radius: 12px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.03);">
+          <!-- Preview -->
+          <div style="height: 150px; background: #F8FAFC; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border-bottom: 1px solid #F0F4F8;">
+            <img src="<%= item.url %>" alt="<%= item.name %>" style="max-height: 100%; max-width: 100%; object-fit: contain; padding: 8px; box-sizing: border-box;">
+            <span style="position: absolute; top: 8px; right: 8px; background: rgba(1, 42, 104, 0.85); color: #FFFFFF; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 10px;">
+              <%= item.type %>
+            </span>
           </div>
-          <div style="padding: 12px; font-size: 13px;">
-            <div style="font-weight: 700; color: #012A68; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;"><%= item.name %></div>
-            <div style="color: #526177; margin-top: 2px;"><%= item.size %> &bull; <%= item.type %></div>
+
+          <!-- Metadata & Actions -->
+          <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px;">
+            <div style="font-weight: 700; color: #012A68; font-size: 14px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;" title="<%= item.name %>">
+              <%= item.name %>
+            </div>
+            <div style="font-size: 12px; color: #526177; display: flex; justify-content: space-between;">
+              <span><%= item.size %></span>
+              <span style="font-family: 'Inter', sans-serif;"><%= item.url.startsWith('/uploads/') ? 'Custom Upload' : 'Default Asset' %></span>
+            </div>
+
+            <!-- Action buttons -->
+            <div style="display: flex; gap: 8px; margin-top: 6px;">
+              <button type="button" onclick="navigator.clipboard.writeText('<%= item.url %>'); alert('URL Copied: <%= item.url %>');" class="btn-custom btn-outline" style="flex: 1; padding: 4px 8px; font-size: 12px; text-align: center; justify-content: center; color: #013980; border-color: #013980;">
+                <i data-lucide="copy" class="lucide-icon-sm"></i> Copy URL
+              </button>
+
+              <% if (item.url.startsWith('/uploads/')) { %>
+                <form action="/admin/media/delete" method="POST" style="margin: 0;">
+                  <input type="hidden" name="filename" value="<%= item.name %>">
+                  <button type="submit" class="btn-custom btn-outline" style="padding: 4px 8px; font-size: 12px; color: #C5221F; border-color: #C5221F;" data-confirm-delete data-confirm-title="Delete Asset" data-confirm-body="Are you sure you want to delete <%= item.name %>?">
+                    <i data-lucide="trash-2" class="lucide-icon-sm"></i>
+                  </button>
+                </form>
+              <% } %>
+            </div>
           </div>
         </div>
       <% }) %>
+    <% } else { %>
+      <div style="grid-column: 1 / -1; text-align: center; color: #526177; padding: 36px;">
+        No uploaded media assets found.
+      </div>
     <% } %>
   </div>
 </div>

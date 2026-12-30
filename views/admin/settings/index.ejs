@@ -1,56 +1,109 @@
-<div class="page-header">
+<div class="page-header" style="margin-bottom: 24px;">
   <div>
     <h1 class="page-title">Site Settings & Contact Info</h1>
-    <p style="color: var(--color-text-muted); font-size: var(--font-size-sm); margin-bottom: 0;">
-      Manage company branding, public hotline numbers, and SEO defaults.
+    <p style="color: #526177; font-size: 15px; margin-top: 4px; margin-bottom: 0;">
+      Manage website branding, homepage hero background media (16:9 landscape ratio), and default contact settings.
     </p>
   </div>
 </div>
 
-<form action="/admin/settings" method="POST" class="card-custom" style="max-width: 800px; margin: 0 auto;">
-  <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+<% if (locals.flashSuccess) { %>
+  <div class="figma-alert-success" style="margin-bottom: 20px; background: #E6F4EA; border: 1px solid #B7E1CD; color: #137333; padding: 12px 16px; border-radius: 8px; display: flex; align-items: center; gap: 10px;">
+    <i data-lucide="check-circle" class="lucide-icon-md"></i>
+    <span><%= flashSuccess %></span>
+  </div>
+<% } %>
 
-    <div class="form-group">
-      <label for="siteName" class="form-label">Brand Name</label>
-      <input type="text" id="siteName" name="siteName" class="form-input" value="<%= settings.siteName %>" required>
-    </div>
+<form action="/admin/settings" method="POST" enctype="multipart/form-data" class="table-card" style="padding: 28px 32px; background: #FFFFFF; max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px;">
 
-    <div class="form-group">
-      <label for="banglaTagline" class="form-label">Bangla Main Tagline</label>
-      <input type="text" id="banglaTagline" name="banglaTagline" class="form-input" value="<%= settings.banglaTagline %>" required>
-    </div>
-
-    <div class="form-group">
-      <label for="supportingMessage" class="form-label">Supporting Message</label>
-      <input type="text" id="supportingMessage" name="supportingMessage" class="form-input" value="<%= settings.supportingMessage %>" required>
-    </div>
-
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--space-md);">
-      <div class="form-group">
-        <label for="phone1" class="form-label">Official Phone 1</label>
-        <input type="text" id="phone1" name="phone1" class="form-input" value="<%= settings.phone1 %>">
-      </div>
-      <div class="form-group">
-        <label for="phone2" class="form-label">Official Phone 2</label>
-        <input type="text" id="phone2" name="phone2" class="form-input" value="<%= settings.phone2 %>">
-      </div>
-      <div class="form-group">
-        <label for="phone3" class="form-label">Official Phone 3</label>
-        <input type="text" id="phone3" name="phone3" class="form-input" value="<%= settings.phone3 %>">
+  <!-- SECTION 1: HERO BACKGROUND MEDIA (16:9 LANDSCAPE RATIO) -->
+  <div style="background: #F8FAFC; padding: 20px 24px; border-radius: 12px; border: 1px solid #DFE6F0;">
+    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 16px;">
+      <i data-lucide="image" class="lucide-icon-md" style="color: #012A68;"></i>
+      <div>
+        <h2 style="font-size: 18px; font-weight: 700; color: #012A68; margin: 0;">Homepage Hero Background (16:9 Landscape)</h2>
+        <span style="font-size: 13px; color: #526177;">Select or upload a 16:9 ratio high-resolution landscape image for the homepage hero background.</span>
       </div>
     </div>
 
-    <div class="form-group">
-      <label for="email" class="form-label">Contact Email</label>
-      <input type="email" id="email" name="email" class="form-input" value="<%= settings.email %>">
+    <!-- Live Preview Box (16:9 Aspect Ratio) -->
+    <div style="margin-bottom: 16px; border: 1px solid #DFE6F0; border-radius: 10px; overflow: hidden; background: #011E48; position: relative;">
+      <div style="aspect-ratio: 16 / 9; width: 100%; max-height: 280px; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+        <img src="<%= settings.hero_bg_image || '/assets/images/services/default-service.svg' %>" alt="Current Hero Background" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      <div style="padding: 8px 12px; background: #012A68; color: #FFFFFF; font-size: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <span>Current Hero Background Preview (16:9 Ratio)</span>
+        <span style="font-family: 'Inter';"><%= settings.hero_bg_image || 'Default Image' %></span>
+      </div>
     </div>
 
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px;">
+      <!-- Direct Upload -->
+      <div>
+        <label for="hero_file" class="form-label-custom">Upload 16:9 Image File (From Computer)</label>
+        <input type="file" id="hero_file" name="hero_file" accept="image/*" class="form-input-custom">
+        <span style="font-size: 12px; color: #526177;">Recommended resolution: 1920x1080px (16:9)</span>
+      </div>
+
+      <!-- Path / URL -->
+      <div>
+        <label for="hero_bg_image" class="form-label-custom">OR Image URL / Asset Path</label>
+        <input type="text" id="hero_bg_image" name="hero_bg_image" class="form-input-custom" value="<%= settings.hero_bg_image || '/assets/images/services/default-service.svg' %>" placeholder="/uploads/hero/hero-bg.jpg">
+      </div>
+    </div>
   </div>
 
-  <div style="margin-top: var(--space-lg); display: flex; justify-content: flex-end; gap: var(--space-xs);">
-    <button type="submit" class="btn-custom btn-primary" style="background: #FD5F00; border-color: #FD5F00;">
+  <!-- SECTION 2: BRANDING & MESSAGING -->
+  <div>
+    <h3 style="font-size: 17px; font-weight: 700; color: #012A68; margin: 0 0 14px 0; border-bottom: 1px solid #DFE6F0; padding-bottom: 6px;">
+      Company Branding & Taglines
+    </h3>
+
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div>
+        <label for="siteName" class="form-label-custom">Brand Name</label>
+        <input type="text" id="siteName" name="siteName" class="form-input-custom" value="<%= settings.siteName %>" required>
+      </div>
+
+      <div>
+        <label for="banglaTagline" class="form-label-custom">Bangla Main Tagline</label>
+        <input type="text" id="banglaTagline" name="banglaTagline" class="form-input-custom" value="<%= settings.banglaTagline %>" required>
+      </div>
+
+      <div>
+        <label for="supportingMessage" class="form-label-custom">Supporting Message</label>
+        <input type="text" id="supportingMessage" name="supportingMessage" class="form-input-custom" value="<%= settings.supportingMessage %>" required>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CONTACT DEFAULTS -->
+  <div>
+    <h3 style="font-size: 17px; font-weight: 700; color: #012A68; margin: 0 0 14px 0; border-bottom: 1px solid #DFE6F0; padding-bottom: 6px;">
+      Default Contact Hotline Numbers
+    </h3>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px;">
+      <div>
+        <label for="phone1" class="form-label-custom">Official Phone 1</label>
+        <input type="text" id="phone1" name="phone1" class="form-input-custom" value="<%= settings.phone1 %>">
+      </div>
+      <div>
+        <label for="phone2" class="form-label-custom">Official Phone 2</label>
+        <input type="text" id="phone2" name="phone2" class="form-input-custom" value="<%= settings.phone2 %>">
+      </div>
+      <div>
+        <label for="phone3" class="form-label-custom">Official Phone 3</label>
+        <input type="text" id="phone3" name="phone3" class="form-input-custom" value="<%= settings.phone3 %>">
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <div style="margin-top: 10px; display: flex; justify-content: flex-end;">
+    <button type="submit" class="btn-custom btn-primary" style="background: #012A68; border-color: #012A68; padding: 10px 28px;">
       <i data-lucide="check" class="lucide-icon-sm"></i>
-      <span>Save Settings</span>
+      <span>Save Settings & Background</span>
     </button>
   </div>
 </form>

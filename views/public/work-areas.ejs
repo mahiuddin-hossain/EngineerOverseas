@@ -9,7 +9,7 @@
   </div>
 </section>
 
-<!-- Workforce Sectors Section ("দক্ষতা অনুযায়ী কাজের ধরন") -->
+<!-- Workforce Sectors Section using Shared Work Area Card Component -->
 <section class="figma-sectors-section">
   <div style="display: flex; flex-direction: column; gap: 6px;">
     <div class="figma-section-label-en">WORKFORCE SECTORS</div>
@@ -17,71 +17,11 @@
   </div>
 
   <div class="figma-sectors-grid">
-    <!-- Card 1: Construction -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="নির্মাণ ও অবকাঠামো" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">CONSTRUCTION</span>
-        <h3 class="figma-sector-title">নির্মাণ ও অবকাঠামো</h3>
-        <p class="figma-sector-roles">রাজমিস্ত্রি, স্টিল ফিক্সার ও সাইট সহকারী</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
-
-    <!-- Card 2: Technical Trades -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="কারিগরি ও রক্ষণাবেক্ষণ" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">TECHNICAL TRADES</span>
-        <h3 class="figma-sector-title">কারিগরি ও রক্ষণাবেক্ষণ</h3>
-        <p class="figma-sector-roles">ইলেকট্রিশিয়ান, ওয়েল্ডার ও মেকানিক</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
-
-    <!-- Card 3: Manufacturing -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="উৎপাদন ও কারখানা" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">MANUFACTURING</span>
-        <h3 class="figma-sector-title">উৎপাদন ও কারখানা</h3>
-        <p class="figma-sector-roles">মেশিন অপারেটর, অ্যাসেম্বলি ও প্যাকেজিং</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
-
-    <!-- Card 4: Hospitality -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="আতিথেয়তা ও খাদ্যসেবা" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">HOSPITALITY</span>
-        <h3 class="figma-sector-title">আতিথেয়তা ও খাদ্যসেবা</h3>
-        <p class="figma-sector-roles">হাউসকিপিং, রান্নাঘর ও অতিথিসেবা</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
-
-    <!-- Card 5: Logistics -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="লজিস্টিকস ও গুদাম" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">LOGISTICS</span>
-        <h3 class="figma-sector-title">লজিস্টিকস ও গুদাম</h3>
-        <p class="figma-sector-roles">স্টোর সহকারী, প্যাকিং ও পণ্য ব্যবস্থাপনা</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
-
-    <!-- Card 6: Facility Services -->
-    <article class="figma-sector-card">
-      <img src="/assets/images/services/default-service.svg" alt="ফ্যাসিলিটি সাপোর্ট" class="figma-sector-photo">
-      <div class="figma-sector-content">
-        <span class="figma-sector-cat">FACILITY SERVICES</span>
-        <h3 class="figma-sector-title">ফ্যাসিলিটি সাপোর্ট</h3>
-        <p class="figma-sector-roles">পরিচ্ছন্নতা, রক্ষণাবেক্ষণ ও সহায়ক সেবা</p>
-        <div class="figma-sector-accent"></div>
-      </div>
-    </article>
+    <% if (locals.workAreas && workAreas.length > 0) { %>
+      <% workAreas.forEach(area => { %>
+        <%- include('../partials/cards/work-area-card', { item: area }) %>
+      <% }) %>
+    <% } %>
   </div>
 </section>
 
@@ -93,21 +33,18 @@
   </div>
 
   <div class="figma-share-cards-grid">
-    <!-- Card 1 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">01 / MATCH</span>
       <h3 class="figma-share-card-title">পদের শর্ত মিলিয়ে নিন</h3>
       <p class="figma-share-card-desc">প্রয়োজনীয় অভিজ্ঞতা, দক্ষতা ও ভাষার শর্ত পড়ে আপনার যোগ্যতার সঙ্গে মিলিয়ে নিন।</p>
     </div>
 
-    <!-- Card 2 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">02 / DOCUMENTS</span>
       <h3 class="figma-share-card-title">আবেদনের নথি প্রস্তুত করুন</h3>
       <p class="figma-share-card-desc">হালনাগাদ জীবনবৃত্তান্ত, পাসপোর্ট ও প্রাসঙ্গিক সনদ রাখুন।</p>
     </div>
 
-    <!-- Card 3 -->
     <div class="figma-share-card">
       <span class="figma-share-card-label">03 / VERIFY</span>
       <h3 class="figma-share-card-title">বিজ্ঞপ্তি ও চুক্তি যাচাই করুন</h3>

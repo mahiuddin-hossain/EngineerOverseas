@@ -9,7 +9,7 @@
   </div>
 </section>
 
-<!-- Career Resources Section ("আবেদনের প্রস্তুতির গাইড") -->
+<!-- Career Resources Section using Shared Guide Card Component -->
 <section class="figma-service-directory">
   <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 24px;">
     <div class="figma-section-label-en">CAREER RESOURCES</div>
@@ -17,35 +17,11 @@
   </div>
 
   <div class="figma-guide-cards-grid">
-    <!-- Card 1 -->
-    <article class="figma-guide-card">
-      <img src="/assets/images/services/default-service.svg" alt="আবেদনের প্রস্তুতি" class="figma-guide-card-photo">
-      <div class="figma-guide-card-content">
-        <span class="figma-guide-card-cat">আবেদনের প্রস্তুতি</span>
-        <h3 class="figma-guide-card-title">বিদেশে চাকরির আবেদনের জন্য কী কী লাগবে?</h3>
-        <p class="figma-guide-card-desc">পাসপোর্ট, জীবনবৃত্তান্ত, অভিজ্ঞতার প্রমাণ ও প্রশিক্ষণ সনদ গুছিয়ে রাখুন। আবেদনের আগে পদের শর্তের সঙ্গে কাগজপত্র মিলিয়ে নিন।</p>
-      </div>
-    </article>
-
-    <!-- Card 2 -->
-    <article class="figma-guide-card">
-      <img src="/assets/images/services/default-service.svg" alt="চুক্তি যাচাই" class="figma-guide-card-photo">
-      <div class="figma-guide-card-content">
-        <span class="figma-guide-card-cat">চুক্তি যাচাই</span>
-        <h3 class="figma-guide-card-title">চাকরির চুক্তিতে কোন শর্তগুলো দেখবেন?</h3>
-        <p class="figma-guide-card-desc">বেতন, কর্মঘণ্টা, ছুটি ও আবাসের শর্ত লিখিতভাবে দেখুন। কোনো খরচ অস্পষ্ট থাকলে টাকা দেওয়ার আগে ব্যাখ্যা চান।</p>
-      </div>
-    </article>
-
-    <!-- Card 3 -->
-    <article class="figma-guide-card">
-      <img src="/assets/images/services/default-service.svg" alt="সাক্ষাৎকারের প্রস্তুতি" class="figma-guide-card-photo">
-      <div class="figma-guide-card-content">
-        <span class="figma-guide-card-cat">সাক্ষাৎকারের প্রস্তুতি</span>
-        <h3 class="figma-guide-card-title">চাকরির সাক্ষাৎকারের প্রস্তুতি কীভাবে নেবেন?</h3>
-        <p class="figma-guide-card-desc">পদের দায়িত্বগুলো পড়ে নিন। নিজের অভিজ্ঞতা থেকে কাজের উদাহরণ বেছে নিয়ে উত্তর দেওয়ার অনুশীলন করুন।</p>
-      </div>
-    </article>
+    <% if (locals.guides && guides.length > 0) { %>
+      <% guides.forEach(guide => { %>
+        <%- include('../partials/cards/guide-card', { item: guide }) %>
+      <% }) %>
+    <% } %>
   </div>
 </section>
 
@@ -153,19 +129,16 @@
   </div>
 
   <div class="figma-faq-grid">
-    <!-- FAQ 1 -->
     <div class="figma-faq-card">
       <h3 class="figma-faq-question">কাজের সুযোগ কীভাবে জানব?</h3>
       <p class="figma-faq-answer">আপনার দক্ষতা ও পছন্দের কাজের ক্ষেত্র জানিয়ে যোগাযোগ করুন। নির্দিষ্ট পদের তথ্য পাওয়া গেলে যোগ্যতা ও শর্ত যাচাই করুন।</p>
     </div>
 
-    <!-- FAQ 2 -->
     <div class="figma-faq-card">
       <h3 class="figma-faq-question">চাকরি বা ভিসা কি নিশ্চিত?</h3>
       <p class="figma-faq-answer">না। নিয়োগের সিদ্ধান্ত নিয়োগদাতা নেন এবং ভিসার সিদ্ধান্ত সংশ্লিষ্ট কর্তৃপক্ষ নেয়।</p>
     </div>
 
-    <!-- FAQ 3 -->
     <div class="figma-faq-card">
       <h3 class="figma-faq-question">কোনো টাকা দেওয়ার আগে কী যাচাই করব?</h3>
       <p class="figma-faq-answer">নিয়োগদাতার পরিচয়, লিখিত চুক্তি ও খরচের বিবরণ যাচাই করুন। কোনো অর্থ দিলে রসিদ রাখুন।</p>

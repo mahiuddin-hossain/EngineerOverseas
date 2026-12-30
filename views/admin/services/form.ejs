@@ -13,7 +13,7 @@
   </div>
 </div>
 
-<form action="<%= isEdit ? '/admin/services/' + service.id + '/edit' : '/admin/services' %>" method="POST" class="card-custom" style="max-width: 900px; margin: 0 auto;">
+<form action="<%= isEdit ? '/admin/services/' + service.id + '/edit' : '/admin/services' %>" method="POST" enctype="multipart/form-data" class="card-custom" style="max-width: 900px; margin: 0 auto;">
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-md);">
 
     <!-- Primary Details -->
@@ -44,6 +44,18 @@
           <option value="Travel & Air Ticketing" <%= service.category === 'Travel & Air Ticketing' ? 'selected' : '' %>>Travel & Air Ticketing</option>
           <option value="Hajj & Umrah" <%= service.category === 'Hajj & Umrah' ? 'selected' : '' %>>Hajj & Umrah</option>
         </select>
+      </div>
+
+      <!-- File Upload & Image URL -->
+      <div style="background: #F8FAFC; padding: 14px; border-radius: 8px; border: 1px solid #DFE6F0; margin-bottom: var(--space-sm);">
+        <div class="form-group" style="margin-bottom: 10px;">
+          <label for="featured_file" class="form-label">Upload Featured Image (From Computer)</label>
+          <input type="file" id="featured_file" name="featured_file" accept="image/*" class="form-input">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="featured_image" class="form-label">OR Image Path / URL</label>
+          <input type="text" id="featured_image" name="featured_image" class="form-input" value="<%= service.featured_image || '/assets/images/services/manpower-recruitment.jpg' %>">
+        </div>
       </div>
 
       <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm);">

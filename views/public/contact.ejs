@@ -20,10 +20,15 @@
     <!-- Phone Contact Card -->
     <div class="figma-contact-card-blue" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
       <div class="figma-contact-card-label">CALL ENGINEER OVERSEAS</div>
-      <div class="figma-contact-card-value" style="font-size: 24px; line-height: 36px; word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
+      <div class="figma-contact-card-value" style="font-size: 22px; line-height: 34px; word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
         <% if (locals.contactInfo && contactInfo.phones && contactInfo.phones.length > 0) { %>
           <% contactInfo.phones.forEach(p => { %>
-            <div><%= p.phone_number %></div>
+            <div style="margin-bottom: 4px;">
+              <a href="tel:<%= p.phone_number %>" style="color: inherit; text-decoration: none;"><%= p.phone_number %></a>
+              <% if (p.label) { %>
+                <span style="font-size: 14px; opacity: 0.85; font-weight: normal;"> (<%= p.label %>)</span>
+              <% } %>
+            </div>
           <% }) %>
         <% } else { %>
           <div>01410 414402 &bull; 01749 842483</div>
@@ -37,27 +42,48 @@
     <div class="figma-contact-card-light" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
       <div class="figma-contact-card-label">EMAIL & LOCATION</div>
       <div class="figma-contact-card-value" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
-        <% if (locals.contactInfo && contactInfo.primaryEmail) { %>
-          <%= contactInfo.primaryEmail.email_address %>
+        <% if (locals.contactInfo && contactInfo.emails && contactInfo.emails.length > 0) { %>
+          <% contactInfo.emails.forEach(e => { %>
+            <div style="margin-bottom: 4px; font-size: 18px;">
+              <a href="mailto:<%= e.email_address %>" style="color: inherit; text-decoration: none;"><%= e.email_address %></a>
+              <% if (e.label) { %>
+                <span style="font-size: 13px; color: #526177; font-weight: normal;"> (<%= e.label %>)</span>
+              <% } %>
+            </div>
+          <% }) %>
+        <% } else if (locals.contactInfo && contactInfo.primaryEmail) { %>
+          <a href="mailto:<%= contactInfo.primaryEmail.email_address %>" style="color: inherit; text-decoration: none;"><%= contactInfo.primaryEmail.email_address %></a>
         <% } else { %>
           engineeroverseas.com
         <% } %>
       </div>
-      <p class="figma-contact-card-desc" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%;">
-        <% if (locals.contactInfo && contactInfo.primaryOffice) { %>
+
+      <div class="figma-contact-card-desc" style="word-break: break-word; overflow-wrap: break-word; max-width: 100%; margin-top: 10px;">
+        <% if (locals.contactInfo && contactInfo.offices && contactInfo.offices.length > 0) { %>
+          <% contactInfo.offices.forEach(o => { %>
+            <div style="margin-bottom: 6px;">
+              <strong style="color: #012A68;"><%= o.office_name %>:</strong> <%= o.address %>, <%= o.city %>, <%= o.country %>
+              <% if (o.google_maps_url) { %>
+                <a href="<%= o.google_maps_url %>" target="_blank" rel="noopener noreferrer" style="color: #013980; text-decoration: underline; font-size: 12px; margin-left: 4px;">Google Maps ↗</a>
+              <% } %>
+            </div>
+          <% }) %>
+        <% } else if (locals.contactInfo && contactInfo.primaryOffice) { %>
           <%= contactInfo.primaryOffice.address %>, <%= contactInfo.primaryOffice.city %>, <%= contactInfo.primaryOffice.country %>
         <% } else { %>
           বাংলাদেশ
         <% } %>
-      </p>
+      </div>
 
-      <!-- WhatsApp Direct Chat Link if available -->
+      <!-- WhatsApp Direct Chat Links if available -->
       <% if (locals.contactInfo && contactInfo.whatsapp && contactInfo.whatsapp.length > 0) { %>
-        <div style="margin-top: 12px;">
-          <a href="<%= contactInfo.whatsapp[0].wa_link %>" target="_blank" class="btn-custom btn-primary" style="background: #137333; border-color: #137333; font-size: 14px; padding: 6px 16px; border-radius: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box;">
-            <i data-lucide="message-square" class="lucide-icon-sm" style="flex-shrink: 0;"></i>
-            <span>WhatsApp-এ মেসেজ পাঠান</span>
-          </a>
+        <div style="margin-top: 14px; display: flex; flex-direction: column; gap: 8px;">
+          <% contactInfo.whatsapp.forEach(w => { %>
+            <a href="<%= w.wa_link %>" target="_blank" class="btn-custom btn-primary" style="background: #137333; border-color: #137333; font-size: 14px; padding: 6px 16px; border-radius: 20px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; box-sizing: border-box; width: fit-content;">
+              <i data-lucide="message-square" class="lucide-icon-sm" style="flex-shrink: 0;"></i>
+              <span>WhatsApp: <%= w.phone_number %> <%= w.label ? '(' + w.label + ')' : '' %></span>
+            </a>
+          <% }) %>
         </div>
       <% } %>
     </div>
